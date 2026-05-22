@@ -1,0 +1,410 @@
+{
+  "users": [
+    {
+      "id": "U1",
+      "email": "student@university.edu",
+      "password": "$2a$10$.3rQ5X8QHQxB.Vc5o9KmdOZiDasu0fO49hIwG8jHxr25UYCaHaZTO",
+      "name": "Alex Mercer",
+      "role": "student",
+      "department": "Computer Science",
+      "studentId": "CS-2024-8976",
+      "avatar": "https://api.dicebear.com/7.x/adventurer/svg?seed=Alex",
+      "vehicle": {
+        "plate": "XYZ-9876",
+        "model": "Tesla Model 3",
+        "type": "car",
+        "isEv": true
+      }
+    },
+    {
+      "id": "U2",
+      "email": "faculty@university.edu",
+      "password": "$2a$10$.3rQ5X8QHQxB.Vc5o9KmdOAoplqd4.ilURZuc585LZBBpshfL09eu",
+      "name": "Dr. Sarah Jenkins",
+      "role": "faculty",
+      "department": "Electrical Engineering",
+      "studentId": "EE-FAC-4421",
+      "avatar": "https://api.dicebear.com/7.x/adventurer/svg?seed=Sarah",
+      "vehicle": {
+        "plate": "EV-7890",
+        "model": "Nissan Leaf",
+        "type": "car",
+        "isEv": true
+      }
+    },
+    {
+      "id": "U3",
+      "email": "admin@university.edu",
+      "password": "$2a$10$.3rQ5X8QHQxB.Vc5o9KmdOWPOehbUtp3tVEKOlVv0Pgqa7RobGnAW",
+      "name": "Chief Admin Officer",
+      "role": "admin",
+      "department": "Campus Operations",
+      "studentId": "ADM-0001",
+      "avatar": "https://api.dicebear.com/7.x/adventurer/svg?seed=Admin",
+      "vehicle": {
+        "plate": "ADM-CAR1",
+        "model": "Ford Explorer",
+        "type": "car",
+        "isEv": false
+      }
+    },
+    {
+      "id": "U4",
+      "email": "security@university.edu",
+      "password": "$2a$10$.3rQ5X8QHQxB.Vc5o9KmdOhqNfw/wH9XwlzpXdtuo1Sue62nrpPue",
+      "name": "Officer Martinez",
+      "role": "security",
+      "department": "Campus Security",
+      "studentId": "SEC-9902",
+      "avatar": "https://api.dicebear.com/7.x/adventurer/svg?seed=Security",
+      "vehicle": {
+        "plate": "SEC-PAT1",
+        "model": "Ford Interceptor",
+        "type": "car",
+        "isEv": false
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "A1",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A2",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A3",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A4",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A5",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A6",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A7",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A8",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A9",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A10",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A11",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A12",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A13",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A14",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A15",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A16",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A17",
+      "type": "car",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "A18",
+      "type": "car",
+      "status": "Reserved",
+      "reservedBy": "U1",
+      "occupiedBy": null
+    },
+    {
+      "id": "A19",
+      "type": "car",
+      "status": "Occupied",
+      "reservedBy": null,
+      "occupiedBy": "EV-7890"
+    },
+    {
+      "id": "A20",
+      "type": "car",
+      "status": "Occupied",
+      "reservedBy": null,
+      "occupiedBy": "SEC-PAT1"
+    },
+    {
+      "id": "B1",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B2",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B3",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B4",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B5",
+      "type": "bike",
+      "status": "Occupied",
+      "reservedBy": null,
+      "occupiedBy": "BIKE-332"
+    },
+    {
+      "id": "B6",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B7",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B8",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B9",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B10",
+      "type": "bike",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B11",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B12",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B13",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B14",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B15",
+      "type": "ev",
+      "status": "Reserved",
+      "reservedBy": "U2",
+      "occupiedBy": null
+    },
+    {
+      "id": "B16",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B17",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B18",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B19",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    },
+    {
+      "id": "B20",
+      "type": "ev",
+      "status": "Available",
+      "reservedBy": null,
+      "occupiedBy": null
+    }
+  ],
+  "reservations": [
+    {
+      "id": "R1",
+      "userId": "U1",
+      "slotId": "A18",
+      "vehiclePlate": "XYZ-9876",
+      "startTime": "2026-05-22T08:49:01.785Z",
+      "status": "Active"
+    },
+    {
+      "id": "R2",
+      "userId": "U2",
+      "slotId": "B15",
+      "vehiclePlate": "EV-7890",
+      "startTime": "2026-05-22T08:49:01.786Z",
+      "status": "Active"
+    }
+  ],
+  "logs": [
+    {
+      "id": "L1",
+      "userId": "U1",
+      "userName": "Alex Mercer",
+      "vehiclePlate": "XYZ-9876",
+      "slotId": "A5",
+      "gate": "Main Entrance",
+      "action": "Entry",
+      "timestamp": "2026-05-21T08:49:01.786Z"
+    },
+    {
+      "id": "L2",
+      "userId": "U1",
+      "userName": "Alex Mercer",
+      "vehiclePlate": "XYZ-9876",
+      "slotId": "A5",
+      "gate": "North Exit",
+      "action": "Exit",
+      "timestamp": "2026-05-21T12:49:01.786Z"
+    },
+    {
+      "id": "L3",
+      "userId": "U2",
+      "userName": "Dr. Sarah Jenkins",
+      "vehiclePlate": "EV-7890",
+      "slotId": "B12",
+      "gate": "East Gate",
+      "action": "Entry",
+      "timestamp": "2026-05-22T00:49:01.786Z"
+    },
+    {
+      "id": "L4",
+      "userId": "U2",
+      "userName": "Dr. Sarah Jenkins",
+      "vehiclePlate": "EV-7890",
+      "slotId": "B12",
+      "gate": "East Gate",
+      "action": "Exit",
+      "timestamp": "2026-05-22T04:49:01.786Z"
+    }
+  ]
+}

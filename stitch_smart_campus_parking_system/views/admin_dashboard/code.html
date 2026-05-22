@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>UniPark Smart - Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#004c6e",
+            "secondary": "#006c49",
+            "surface": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#001e2f",
+            "on-background": "#0b1c30",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "outline-variant": "#c6c6cd",
+            "secondary-fixed-dim": "#4edea3",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "primary-container": "#131b2e",
+            "on-primary-container": "#7c839b",
+            "on-tertiary-fixed": "#001e2f",
+            "tertiary-fixed-dim": "#89ceff",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#00714d",
+            "inverse-primary": "#bec6e0",
+            "surface-dim": "#cbdbf5",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#bec6e0",
+            "on-surface": "#0b1c30",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary-container": "#008cc7",
+            "outline": "#76777d",
+            "on-surface-variant": "#45464d",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#c9e6ff",
+            "inverse-surface": "#213145",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "surface-tint": "#565e74",
+            "on-primary-fixed-variant": "#3f465c",
+            "primary": "#000000",
+            "surface-container-highest": "#d3e4fe",
+            "on-secondary-fixed": "#002113",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "secondary-container": "#6cf8bb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "md": "16px",
+            "2xl": "48px",
+            "base": "4px",
+            "sm": "8px",
+            "xs": "4px",
+            "lg": "24px",
+            "gutter": "24px",
+            "xl": "32px",
+            "margin-mobile": "16px",
+            "margin-desktop": "32px"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .active-tab {
+      color: #6ffbbe !important;
+      background-color: rgba(124, 131, 155, 0.2) !important;
+      opacity: 1 !important;
+      font-weight: 700 !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex">
+
+  <!-- SideNavBar (Admin variant) -->
+  <aside id="sidebar" class="bg-on-background dark:bg-surface-container-lowest fixed left-0 top-0 h-full w-[280px] shadow-md flex flex-col h-screen py-lg px-md z-50 transition-all duration-300 md:translate-x-0 -translate-x-full md:flex">
+    <!-- Mobile close button -->
+    <div class="flex md:hidden justify-end mb-sm">
+      <button id="close-sidebar-btn" class="text-white hover:opacity-80">
+        <span class="material-symbols-outlined text-[24px]">close</span>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <div class="mb-xl flex items-center gap-sm px-sm">
+      <div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+        <span class="material-symbols-outlined text-on-background" style="font-variation-settings: 'FILL' 1;">domain</span>
+      </div>
+      <div>
+        <h1 class="text-headline-md font-headline-md font-bold text-surface-bright dark:text-on-surface">UniPark Smart</h1>
+        <p class="text-label-sm font-label-sm text-surface-variant dark:text-outline opacity-70">Admin Console</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex flex-col gap-sm flex-1">
+      <button id="nav-overview" onclick="switchTab('overview')" class="flex w-full items-center gap-md px-md py-sm rounded-md text-label-md font-label-md text-surface-variant hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-all active-tab">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+        Dashboard
+      </button>
+      <button id="nav-users" onclick="switchTab('users')" class="flex w-full items-center gap-md px-md py-sm rounded-md text-label-md font-label-md text-surface-variant opacity-70 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-all">
+        <span class="material-symbols-outlined">group</span>
+        Users
+      </button>
+      <button id="nav-slots" onclick="switchTab('slots')" class="flex w-full items-center gap-md px-md py-sm rounded-md text-label-md font-label-md text-surface-variant opacity-70 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-all">
+        <span class="material-symbols-outlined">grid_on</span>
+        Slots Override
+      </button>
+      <a class="flex items-center gap-md px-md py-sm rounded-md text-label-md font-label-md text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-all" href="/slots">
+        <span class="material-symbols-outlined">view_cozy</span>
+        Live Layout Map
+      </a>
+      <a class="flex items-center gap-md px-md py-sm rounded-md text-label-md font-label-md text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-all" href="/logs">
+        <span class="material-symbols-outlined">history</span>
+        Parking Logs
+      </a>
+      <a class="flex items-center gap-md px-md py-sm rounded-md text-label-md font-label-md text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-all" href="/profile">
+        <span class="material-symbols-outlined">person</span>
+        My Profile
+      </a>
+    </nav>
+
+    <!-- CTA & Sign Out -->
+    <div class="mt-auto pt-lg border-t border-outline-variant/20 flex flex-col gap-sm">
+      <button id="logout-btn" class="w-full py-sm rounded-md bg-error/10 hover:bg-error/20 text-error-container text-label-md font-label-md font-bold transition-all flex items-center justify-center gap-sm">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+        Sign Out
+      </button>
+      <button onclick="alert('Campus Police & Operations Dispatch: +1 (555) 019-9911\nFor technical app assistance, call IT Helpdesk.')" class="w-full py-sm rounded-md bg-error-container text-on-error-container text-label-md font-label-md font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-sm">
+        <span class="material-symbols-outlined text-[18px]">warning</span>
+        Emergency Support
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content Wrapper -->
+  <div class="flex-grow flex flex-col md:ml-[280px] w-full md:w-[calc(100%-280px)] min-h-screen">
+    
+    <!-- TopNavBar -->
+    <header class="bg-surface-container-lowest dark:bg-surface-container docked top-0 shadow-sm border-b border-outline-variant flex justify-between items-center w-full h-16 px-gutter sticky z-40">
+      <!-- Left: Mobile Toggle & Title -->
+      <div class="flex items-center gap-md">
+        <button id="hamburger-menu-btn" class="md:hidden text-on-surface p-sm hover:bg-surface-container-high rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <span class="text-body-md font-bold text-on-surface hidden sm:inline-block">Campus Operations Center</span>
+      </div>
+      
+      <!-- Right: Actions & Profile -->
+      <div class="flex items-center gap-md">
+        <button onclick="window.location.href='/logs'" class="p-xs rounded-full hover:bg-surface-container-high transition-all text-primary relative">
+          <span class="material-symbols-outlined">notifications</span>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border border-surface-container-lowest"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant mx-xs"></div>
+        <div class="flex items-center gap-sm">
+          <div class="hidden sm:flex flex-col text-right">
+            <span id="admin-profile-name" class="text-body-md font-bold text-on-surface">Chief Administrator</span>
+            <span id="admin-profile-role" class="text-label-sm text-on-surface-variant opacity-75">Admin Account</span>
+          </div>
+          <img id="admin-profile-avatar" alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer hover:ring-2 hover:ring-secondary transition-all" src="https://api.dicebear.com/7.x/bottts/svg?seed=admin"/>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Canvas -->
+    <main class="flex-1 bg-surface p-lg">
+      <div class="max-w-[1600px] mx-auto">
+        
+        <!-- View 1: System Overview -->
+        <div id="view-overview" class="flex flex-col gap-lg transition-opacity duration-200">
+          <!-- Page Header -->
+          <div class="flex justify-between items-end mb-sm">
+            <div>
+              <h2 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">System Overview</h2>
+              <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Real-time telemetry and facility occupancy metrics.</p>
+            </div>
+            <button onclick="window.location.href='/logs'" class="bg-secondary text-on-secondary px-md py-sm rounded-md text-label-md font-label-md hover:scale-[1.02] transition-transform shadow-[0_2px_8px_rgba(11,28,48,0.1)] flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]">history</span>
+              View Full Logs
+            </button>
+          </div>
+          
+          <!-- Bento Stats Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-md">
+            <!-- Stat: Users -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] flex flex-col justify-between h-32">
+              <div class="flex justify-between items-start">
+                <span class="text-label-md font-label-md text-on-surface-variant">Registered Users</span>
+                <div class="w-8 h-8 rounded-md bg-surface-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-tertiary-container text-[20px]">group</span>
+                </div>
+              </div>
+              <div class="flex items-baseline gap-sm">
+                <span id="stat-users" class="text-display-lg font-display-lg text-on-surface">...</span>
+                <span class="text-label-sm font-label-sm text-secondary flex items-center"><span class="material-symbols-outlined text-[14px]">bolt</span>Active</span>
+              </div>
+            </div>
+            <!-- Stat: Active Bookings -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] flex flex-col justify-between h-32">
+              <div class="flex justify-between items-start">
+                <span class="text-label-md font-label-md text-on-surface-variant">Active Bookings</span>
+                <div class="w-8 h-8 rounded-md bg-surface-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-secondary text-[20px]">directions_car</span>
+                </div>
+              </div>
+              <div class="flex items-baseline gap-sm">
+                <span id="stat-bookings" class="text-display-lg font-display-lg text-on-surface">...</span>
+                <span class="text-label-sm font-label-sm text-secondary flex items-center">Live</span>
+              </div>
+            </div>
+            <!-- Stat: Occupancy Rate -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] flex flex-col justify-between h-32">
+              <div class="flex justify-between items-start">
+                <span class="text-label-md font-label-md text-on-surface-variant">Occupancy Rate</span>
+                <div class="w-8 h-8 rounded-md bg-surface-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-surface text-[20px]">percent</span>
+                </div>
+              </div>
+              <div class="flex items-baseline gap-sm">
+                <span id="stat-occupancy" class="text-display-lg font-display-lg text-on-surface">...</span>
+                <span class="text-label-sm font-label-sm text-on-surface-variant flex items-center">Capacity</span>
+              </div>
+            </div>
+            <!-- Stat: Available Spots -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] flex flex-col justify-between h-32 relative overflow-hidden">
+              <div class="absolute inset-0 bg-secondary-fixed/10"></div>
+              <div class="relative z-10 flex justify-between items-start">
+                <span class="text-label-md font-label-md text-on-surface-variant">Available Spots</span>
+                <div class="w-8 h-8 rounded-md bg-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-secondary text-[20px]">local_parking</span>
+                </div>
+              </div>
+              <div class="relative z-10 flex items-baseline gap-sm mt-auto">
+                <span id="stat-slots-available" class="text-display-lg font-display-lg text-secondary">... / 40</span>
+                <span class="text-label-sm font-label-sm text-secondary">Free slots</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Complex Data Section -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-lg h-auto">
+            <!-- Occupancy Chart -->
+            <div class="xl:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] flex flex-col">
+              <div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+                <div>
+                  <h3 class="text-headline-md font-headline-md text-on-surface">Weekly Campus Occupancy</h3>
+                  <p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Historical occupancy statistics (maximum 40 spots).</p>
+                </div>
+              </div>
+              <!-- Simulated Bar Chart Grid -->
+              <div id="chart-bars-container" class="p-lg flex-1 relative min-h-[320px] flex items-end justify-between gap-md border-b border-outline-variant/30 py-[40px]">
+                <!-- Populated dynamically via JS -->
+              </div>
+              <div class="p-md flex justify-around text-label-sm text-on-surface-variant bg-surface-container-lowest font-semibold">
+                <span class="flex items-center gap-xs"><span class="w-3 h-3 bg-secondary rounded"></span> Occupied Slots Trend</span>
+              </div>
+            </div>
+            
+            <!-- Activity Logs Table -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] flex flex-col overflow-hidden">
+              <div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+                <h3 class="text-headline-md font-headline-md text-on-surface">Recent System Activity</h3>
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]">history</span>
+              </div>
+              <div class="flex-1 overflow-auto max-h-[360px]">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low">
+                      <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant border-b border-outline-variant">User</th>
+                      <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant border-b border-outline-variant">Action</th>
+                      <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant text-right border-b border-outline-variant">Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-logs-body" class="text-body-md font-body-md divide-y divide-outline-variant/10">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-sm border-t border-outline-variant bg-surface-container-lowest rounded-b-lg">
+                <button onclick="window.location.href='/logs'" class="w-full py-xs text-label-sm font-label-sm text-on-tertiary-container hover:bg-surface-container-low rounded transition-colors font-bold">View All Activity Logs</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: User Management -->
+        <div id="view-users" class="hidden flex flex-col gap-lg transition-opacity duration-200">
+          <!-- Page Header -->
+          <div class="flex justify-between items-end mb-sm">
+            <div>
+              <h2 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">User Management</h2>
+              <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Add, edit, or remove registered campus users.</p>
+            </div>
+            <button id="add-user-btn" onclick="openAddUserModal()" class="bg-secondary text-on-secondary px-md py-sm rounded-md text-label-md font-label-md hover:scale-[1.02] transition-transform shadow-[0_2px_8px_rgba(11,28,48,0.1)] flex items-center gap-sm font-bold">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              Add User
+            </button>
+          </div>
+          
+          <!-- Users Table Card -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] overflow-hidden">
+            <div class="p-lg border-b border-outline-variant flex flex-col sm:flex-row justify-between items-center gap-md bg-surface-container-low">
+              <h3 class="text-headline-md font-headline-md text-on-surface">Registered Campus Users</h3>
+              <div class="relative w-full sm:w-80">
+                <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+                <input id="user-search-input" class="w-full pl-xl pr-sm py-sm rounded-md border border-outline-variant bg-surface text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none" placeholder="Search by name, email or ID..." type="text"/>
+              </div>
+            </div>
+            <div class="overflow-x-auto w-full">
+              <table class="w-full text-left border-collapse min-w-[900px]">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant">
+                    <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant">User Details</th>
+                    <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant">Role</th>
+                    <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant">Department</th>
+                    <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant">ID Number</th>
+                    <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant">Vehicle / Plate</th>
+                    <th class="py-sm px-md text-label-sm font-label-sm text-on-surface-variant text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body" class="text-body-md font-body-md divide-y divide-outline-variant/10">
+                  <!-- Dynamically populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 3: Slot Override Grid -->
+        <div id="view-slots" class="hidden flex flex-col gap-lg transition-opacity duration-200">
+          <!-- Page Header -->
+          <div class="flex justify-between items-end mb-sm">
+            <div>
+              <h2 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Slot Management</h2>
+              <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Live slot occupancy control and administrative manual override.</p>
+            </div>
+          </div>
+          
+          <!-- Interactive Map and Controls -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-lg">
+            <!-- Slot Layout Grid -->
+            <div class="xl:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)]">
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-md gap-sm border-b border-outline-variant pb-md">
+                <h3 class="text-headline-md font-headline-md text-on-surface">Campus Lot Layout</h3>
+                <div class="flex flex-wrap gap-sm">
+                  <span class="flex items-center gap-xs text-label-sm text-on-surface-variant"><span class="w-3 h-3 bg-secondary rounded"></span> Available</span>
+                  <span class="flex items-center gap-xs text-label-sm text-on-surface-variant"><span class="w-3 h-3 bg-yellow-500 rounded"></span> Reserved</span>
+                  <span class="flex items-center gap-xs text-label-sm text-on-surface-variant"><span class="w-3 h-3 bg-error rounded"></span> Occupied</span>
+                </div>
+              </div>
+              
+              <!-- Zone Tabs -->
+              <div class="flex gap-sm pb-xs mb-lg border-b border-outline-variant/30">
+                <button id="btn-zone-a" class="px-md py-sm border-b-2 border-secondary text-secondary font-bold text-label-md" onclick="switchAdminZone('A')">Sector A (Cars)</button>
+                <button id="btn-zone-b" class="px-md py-sm text-on-surface-variant font-medium text-label-md" onclick="switchAdminZone('B')">Sector B (EV & Bikes)</button>
+              </div>
+              
+              <!-- Slot Grid Container -->
+              <div id="admin-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-md">
+                <!-- Render slots dynamically -->
+              </div>
+            </div>
+            
+            <!-- Override Control Panel -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-[0_2px_8px_rgba(11,28,48,0.05)] flex flex-col h-fit">
+              <h3 class="text-headline-md font-headline-md text-on-surface mb-md border-b border-outline-variant pb-sm">Manual Override Panel</h3>
+              
+              <div id="slot-override-placeholder" class="flex flex-col items-center justify-center text-center p-lg py-xl text-on-surface-variant">
+                <span class="material-symbols-outlined text-[48px] opacity-40 mb-md">info</span>
+                <p class="text-body-md">Select a slot from the layout lot map grid to manually override its operational status, reserver, or active occupant details.</p>
+              </div>
+              
+              <form id="slot-override-form" class="hidden flex flex-col gap-md">
+                <div>
+                  <span class="text-label-sm text-on-surface-variant uppercase tracking-wider block">Selected Slot</span>
+                  <span id="override-slot-name" class="text-display-lg font-display-lg text-secondary block">A1</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-md">
+                  <div>
+                    <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Zone Code</label>
+                    <input id="override-slot-zone" type="text" class="w-full bg-surface-container-high border border-outline-variant rounded p-sm text-body-md text-on-surface-variant font-mono" disabled />
+                  </div>
+                  <div>
+                    <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Allowed Vehicle Type</label>
+                    <input id="override-slot-type" type="text" class="w-full bg-surface-container-high border border-outline-variant rounded p-sm text-body-md text-on-surface-variant font-semibold capitalize" disabled />
+                  </div>
+                </div>
+                
+                <div>
+                  <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Status Operational Override</label>
+                  <select id="override-slot-status" class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary font-semibold" onchange="adjustOverrideFormFields()">
+                    <option value="Available">Available (Unoccupied & Empty)</option>
+                    <option value="Reserved">Reserved (Booked Ahead)</option>
+                    <option value="Occupied">Occupied (Car Parked)</option>
+                  </select>
+                </div>
+                
+                <div id="override-reserver-group">
+                  <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Reserved By (User ID)</label>
+                  <input id="override-slot-reserved-by" type="text" class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary font-mono" placeholder="Enter User ID (e.g. U1)" />
+                </div>
+                
+                <div id="override-occupant-group">
+                  <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Occupied By (Plate Number)</label>
+                  <input id="override-slot-occupied-by" type="text" class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary font-mono uppercase" placeholder="Enter Vehicle Plate (e.g. XYZ-9876)" />
+                </div>
+                
+                <div class="pt-lg border-t border-outline-variant/30 flex gap-sm">
+                  <button type="button" onclick="cancelOverrideSelection()" class="w-1/2 py-sm border border-outline-variant rounded text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors font-bold">Cancel</button>
+                  <button type="submit" class="w-1/2 py-sm bg-secondary text-on-secondary rounded text-label-md font-label-md hover:opacity-90 transition-opacity font-bold">Apply Status Override</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit User Modal -->
+  <div id="user-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-md">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-xl w-full max-w-lg overflow-y-auto max-h-[95vh] flex flex-col animate-fade-in">
+      <div class="flex justify-between items-center border-b border-outline-variant pb-md mb-md">
+        <h3 id="user-modal-title" class="text-headline-md font-headline-md font-bold text-on-surface">Add Campus User</h3>
+        <button onclick="closeUserModal()" class="text-on-surface-variant hover:text-on-surface flex items-center justify-center p-xs hover:bg-surface-container rounded-full transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <form id="user-modal-form" class="flex flex-col gap-md" onsubmit="handleUserSubmit(event)">
+        <input type="hidden" id="user-modal-id" />
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div>
+            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">Full Name</label>
+            <input id="user-modal-name" type="text" required class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary" placeholder="Alex Mercer" />
+          </div>
+          <div>
+            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">Email Address / Login ID</label>
+            <input id="user-modal-email" type="email" required class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary" placeholder="alex@university.edu" />
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div>
+            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">User Role</label>
+            <select id="user-modal-role" required class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary" onchange="toggleUserModalRoleFields()">
+              <option value="student">Student</option>
+              <option value="faculty">Faculty Member</option>
+              <option value="security">Security Staff</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">Campus Department / Division</label>
+            <input id="user-modal-department" type="text" required class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary" placeholder="Computer Science" />
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div>
+            <label id="user-modal-id-label" class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">Student ID</label>
+            <input id="user-modal-studentid" type="text" required class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary font-mono" placeholder="CS-2024-8976" />
+          </div>
+          <div>
+            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">Portal Password</label>
+            <input id="user-modal-password" type="password" class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary" placeholder="Password (unmodified if blank)" />
+          </div>
+        </div>
+        
+        <!-- Vehicle Details -->
+        <div class="border-t border-outline-variant/30 pt-sm mt-xs">
+          <h4 class="text-label-md font-bold text-on-surface-variant mb-sm">Primary Vehicle Profile</h4>
+          <div class="grid grid-cols-3 gap-sm">
+            <div>
+              <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">License Plate</label>
+              <input id="user-modal-vehicle-plate" type="text" class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary font-mono uppercase" placeholder="XYZ-9876" />
+            </div>
+            <div>
+              <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">Model / Color</label>
+              <input id="user-modal-vehicle-model" type="text" class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary" placeholder="Tesla Model 3" />
+            </div>
+            <div>
+              <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs font-semibold">Vehicle Type</label>
+              <select id="user-modal-vehicle-type" class="w-full bg-surface border border-outline-variant rounded p-sm text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary">
+                <option value="car">Car</option>
+                <option value="bike">Motorcycle / Bicycle</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-sm flex items-center gap-xs">
+            <input id="user-modal-vehicle-ev" type="checkbox" class="rounded text-secondary focus:ring-secondary" />
+            <label for="user-modal-vehicle-ev" class="text-label-sm text-on-surface-variant font-medium select-none cursor-pointer">This is an Electric Vehicle (EV permit required)</label>
+          </div>
+        </div>
+        
+        <div class="border-t border-outline-variant/30 pt-md mt-sm flex justify-end gap-sm">
+          <button type="button" onclick="closeUserModal()" class="px-md py-sm border border-outline-variant rounded text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors font-bold">Cancel</button>
+          <button type="submit" class="px-md py-sm bg-secondary text-on-secondary rounded text-label-md font-label-md hover:opacity-90 transition-opacity font-bold">Save User Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-lg right-lg z-50 flex flex-col gap-sm"></div>
+
+  <!-- CORE DYNAMIC JAVASCRIPT -->
+  <script>
+    // Global Data State
+    let currentUser = null;
+    let allUsers = [];
+    let allSlots = [];
+    let currentAdminZone = 'A';
+    let selectedSlotOverride = null;
+
+    // Toast Notification System
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `flex items-center gap-md px-md py-sm rounded-lg shadow-lg border border-outline-variant/20 transition-all duration-300 transform translate-y-2 opacity-0 text-white font-headline-md text-sm ${
+        type === 'success' ? 'bg-secondary' : 'bg-error'
+      }`;
+      
+      const icon = type === 'success' ? 'check_circle' : 'error';
+      toast.innerHTML = `
+        <span class="material-symbols-outlined text-[20px]">${icon}</span>
+        <span>${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      
+      // Trigger Animation
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 50);
+
+      // Dismiss Toast
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 4000);
+    }
+
+    // Auth Validation & Initialization
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (!res.ok) {
+          window.location.href = '/login';
+          return;
+        }
+        currentUser = await res.json();
+        if (currentUser.role !== 'admin') {
+          window.location.href = '/login';
+          return;
+        }
+
+        // Set navbar details
+        document.getElementById('admin-profile-name').textContent = currentUser.name;
+        document.getElementById('admin-profile-role').textContent = `${currentUser.role.toUpperCase()} Portal`;
+        document.getElementById('admin-profile-avatar').src = currentUser.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(currentUser.name)}`;
+
+        // Initialize Console Data
+        await initConsole();
+        
+        // Dynamic Update Poller (Every 8 seconds)
+        setInterval(async () => {
+          await loadAnalytics(true);
+          if (document.getElementById('view-slots').classList.contains('hidden') === false) {
+            await loadSlots(true);
+          }
+        }, 8000);
+
+      } catch (err) {
+        console.error(err);
+        window.location.href = '/login';
+      }
+    }
+
+    // Initialize all tabs data
+    async function initConsole() {
+      await loadAnalytics();
+      await loadUsers();
+      await loadSlots();
+    }
+
+    // Tab switcher logic
+    function switchTab(tabId) {
+      // Hide all tabs
+      document.getElementById('view-overview').classList.add('hidden');
+      document.getElementById('view-users').classList.add('hidden');
+      document.getElementById('view-slots').classList.add('hidden');
+
+      // Remove active navigation class
+      document.getElementById('nav-overview').classList.remove('active-tab');
+      document.getElementById('nav-users').classList.remove('active-tab');
+      document.getElementById('nav-slots').classList.remove('active-tab');
+
+      // Show active tab
+      document.getElementById(`view-${tabId}`).classList.remove('hidden');
+      document.getElementById(`nav-${tabId}`).classList.add('active-tab');
+
+      // On mobile view, collapse drawer on switch
+      const sidebar = document.getElementById('sidebar');
+      if (window.innerWidth < 768) {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('flex');
+      }
+      
+      // Reload relevant content
+      if (tabId === 'overview') {
+        loadAnalytics();
+      } else if (tabId === 'users') {
+        loadUsers();
+      } else if (tabId === 'slots') {
+        loadSlots();
+      }
+    }
+
+    // Fetch and bind Analytics dashboard
+    async function loadAnalytics(isSilent = false) {
+      try {
+        const res = await fetch('/api/admin/analytics');
+        if (!res.ok) return;
+        const data = await res.json();
+
+        // Update statistics cards
+        document.getElementById('stat-users').textContent = data.totalUsers;
+        document.getElementById('stat-bookings').textContent = data.activeBookings;
+        document.getElementById('stat-occupancy').textContent = `${data.occupancyRate}%`;
+        document.getElementById('stat-slots-available').textContent = `${data.availableSlots} / ${data.totalSlots}`;
+
+        // Render Occupancy Chart
+        if (!isSilent) {
+          renderOccupancyChart(data.dailyStats, data.totalSlots);
+        }
+
+        // Render recent activity logs (Newest 5 logs)
+        await loadRecentActivity();
+
+      } catch (err) {
+        console.error("Error loading analytics:", err);
+      }
+    }
+
+    // Render SVG-less CSS Bar Chart representation
+    function renderOccupancyChart(dailyStats, maxCapacity) {
+      const chartContainer = document.getElementById('chart-bars-container');
+      chartContainer.innerHTML = `
+        <div class="absolute inset-0 border-t border-b border-surface-variant flex flex-col justify-between pointer-events-none opacity-50 py-lg">
+          <div class="w-full h-px bg-surface-variant"></div>
+          <div class="w-full h-px bg-surface-variant font-mono text-[10px] text-on-surface-variant pl-xs">50%</div>
+          <div class="w-full h-px bg-surface-variant"></div>
+        </div>
+      `;
+
+      dailyStats.forEach(stat => {
+        const percent = Math.round((stat.value / maxCapacity) * 100);
+        const barDiv = document.createElement('div');
+        barDiv.className = "w-full bg-surface-container-high rounded-t-md h-full flex flex-col justify-end relative group hover:bg-surface-variant transition-colors cursor-help";
+        barDiv.innerHTML = `
+          <div style="height: ${percent}%" class="w-full bg-secondary rounded-t-md group-hover:bg-secondary-fixed transition-colors flex flex-col justify-end items-center pb-xs">
+            <span class="opacity-0 group-hover:opacity-100 absolute -top-8 bg-on-background text-white text-[11px] font-mono rounded px-sm py-xs z-10 transition-opacity whitespace-nowrap shadow-md">
+              ${stat.value} occupied (${percent}%)
+            </span>
+          </div>
+          <span class="absolute -bottom-6 w-full text-center text-label-sm text-on-surface-variant font-bold font-mono">${stat.day}</span>
+        `;
+        chartContainer.appendChild(barDiv);
+      });
+    }
+
+    // Load 5 recent activity movements
+    async function loadRecentActivity() {
+      try {
+        const res = await fetch('/api/logs/entry-exit');
+        if (!res.ok) return;
+        const logs = await res.json();
+
+        const tbody = document.getElementById('recent-logs-body');
+        tbody.innerHTML = '';
+
+        // Display newest 5 records
+        const recentLogs = logs.slice(0, 5);
+        if (recentLogs.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="3" class="py-md text-center text-on-surface-variant text-sm">No activity recorded.</td></tr>`;
+          return;
+        }
+
+        recentLogs.forEach(log => {
+          const time = new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          const initials = log.userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+          
+          let actionColor = log.action === 'Entry' ? 'text-secondary' : 'text-on-surface';
+          if (log.action.includes('Override')) actionColor = 'text-error font-semibold';
+          if (log.action.includes('Created')) actionColor = 'text-on-tertiary-container font-semibold';
+
+          const tr = document.createElement('tr');
+          tr.className = 'border-b border-surface hover:bg-surface-container-low transition-colors group';
+          tr.innerHTML = `
+            <td class="py-md px-md text-on-surface flex items-center gap-sm">
+              <div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center text-[10px] font-bold">${initials}</div>
+              <span class="font-medium text-sm text-ellipsis overflow-hidden whitespace-nowrap max-w-[120px]">${log.userName}</span>
+            </td>
+            <td class="py-md px-md ${actionColor} text-sm">${log.action}</td>
+            <td class="py-md px-md text-on-surface-variant text-right text-label-sm font-label-sm">${time}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+      } catch (err) {
+        console.error("Error fetching recent activity:", err);
+      }
+    }
+
+    // User Management Integration
+    async function loadUsers() {
+      try {
+        const res = await fetch('/api/admin/users');
+        if (!res.ok) return;
+        allUsers = await res.json();
+        renderUsersTable(allUsers);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderUsersTable(users) {
+      const tbody = document.getElementById('users-table-body');
+      tbody.innerHTML = '';
+
+      if (users.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-lg text-center text-on-surface-variant">No registered users matched your search criteria.</td></tr>`;
+        return;
+      }
+
+      users.forEach(user => {
+        const rolePills = {
+          admin: '<span class="px-sm py-xs bg-error-container text-on-error-container rounded text-label-sm font-bold capitalize">Admin</span>',
+          security: '<span class="px-sm py-xs bg-surface-container-high text-on-surface rounded text-label-sm font-bold capitalize">Security</span>',
+          faculty: '<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed rounded text-label-sm font-bold capitalize">Faculty</span>',
+          student: '<span class="px-sm py-xs bg-primary-fixed text-on-primary-fixed rounded text-label-sm font-bold capitalize">Student</span>'
+        };
+
+        const roleHtml = rolePills[user.role] || `<span class="px-sm py-xs bg-surface rounded text-label-sm font-bold capitalize">${user.role}</span>`;
+        
+        let vehicleHtml = `<span class="text-on-surface-variant text-sm">No Primary Vehicle</span>`;
+        if (user.vehicle && user.vehicle.plate && user.vehicle.plate !== "N/A") {
+          const evBadge = user.vehicle.isEv ? `<span class="inline-flex items-center gap-xs px-xs py-[2px] bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded ml-sm"><span class="material-symbols-outlined text-[10px] font-bold">bolt</span>EV Permit</span>` : '';
+          vehicleHtml = `
+            <div class="flex flex-col">
+              <span class="font-mono text-sm font-bold bg-surface px-sm py-[2px] rounded border border-outline-variant/30 inline-block w-fit">${user.vehicle.plate}</span>
+              <span class="text-label-sm text-on-surface-variant opacity-75">${user.vehicle.model || 'N/A'} (${user.vehicle.type || 'car'})${evBadge}</span>
+            </div>
+          `;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = 'border-b border-outline-variant/10 hover:bg-surface-container-low transition-colors group';
+        tr.innerHTML = `
+          <td class="py-md px-md text-on-surface flex items-center gap-sm">
+            <img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant shadow-sm" src="${user.avatar || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(user.name)}`}" />
+            <div class="flex flex-col">
+              <span class="font-bold text-sm text-on-background">${user.name}</span>
+              <span class="text-label-sm text-on-surface-variant opacity-75">${user.email}</span>
+            </div>
+          </td>
+          <td class="py-md px-md">${roleHtml}</td>
+          <td class="py-md px-md text-on-surface-variant text-sm">${user.department || 'N/A'}</td>
+          <td class="py-md px-md text-label-sm font-label-sm font-mono text-on-surface-variant">${user.studentId || 'N/A'}</td>
+          <td class="py-md px-md">${vehicleHtml}</td>
+          <td class="py-md px-md text-center">
+            <div class="flex items-center justify-center gap-sm">
+              <button onclick="openEditUserModal('${user.id}')" class="p-xs rounded bg-surface hover:bg-surface-variant text-on-surface-variant hover:text-on-surface transition-all flex items-center" title="Edit Details">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button onclick="deleteUser('${user.id}', '${encodeURIComponent(user.name)}')" class="p-xs rounded bg-error-container/20 hover:bg-error-container text-error hover:text-on-error-container transition-all flex items-center" title="Delete User">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Local Search Filtering for Users
+    document.getElementById('user-search-input').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) {
+        renderUsersTable(allUsers);
+        return;
+      }
+      const filtered = allUsers.filter(u => 
+        u.name.toLowerCase().includes(q) || 
+        u.email.toLowerCase().includes(q) || 
+        (u.studentId && u.studentId.toLowerCase().includes(q)) || 
+        (u.department && u.department.toLowerCase().includes(q)) ||
+        (u.vehicle && u.vehicle.plate && u.vehicle.plate.toLowerCase().includes(q))
+      );
+      renderUsersTable(filtered);
+    });
+
+    // User CRUD Modals triggers
+    function openAddUserModal() {
+      document.getElementById('user-modal-title').textContent = "Add Campus User";
+      document.getElementById('user-modal-id').value = '';
+      document.getElementById('user-modal-form').reset();
+      document.getElementById('user-modal-password').required = true;
+      document.getElementById('user-modal-password').placeholder = "Portal Password";
+      
+      toggleUserModalRoleFields();
+      document.getElementById('user-modal').classList.remove('hidden');
+    }
+
+    function openEditUserModal(id) {
+      const user = allUsers.find(u => u.id === id);
+      if (!user) return;
+
+      document.getElementById('user-modal-title').textContent = `Edit User: ${user.name}`;
+      document.getElementById('user-modal-id').value = user.id;
+      
+      document.getElementById('user-modal-name').value = user.name || '';
+      document.getElementById('user-modal-email').value = user.email || '';
+      document.getElementById('user-modal-role').value = user.role || 'student';
+      document.getElementById('user-modal-department').value = user.department || '';
+      document.getElementById('user-modal-studentid').value = user.studentId || '';
+      
+      // Password is not required on edit
+      document.getElementById('user-modal-password').required = false;
+      document.getElementById('user-modal-password').placeholder = "Enter new password (optional)";
+      document.getElementById('user-modal-password').value = '';
+
+      if (user.vehicle) {
+        document.getElementById('user-modal-vehicle-plate').value = user.vehicle.plate === "N/A" ? '' : user.vehicle.plate;
+        document.getElementById('user-modal-vehicle-model').value = user.vehicle.model === "N/A" ? '' : user.vehicle.model;
+        document.getElementById('user-modal-vehicle-type').value = user.vehicle.type || 'car';
+        document.getElementById('user-modal-vehicle-ev').checked = !!user.vehicle.isEv;
+      } else {
+        document.getElementById('user-modal-vehicle-plate').value = '';
+        document.getElementById('user-modal-vehicle-model').value = '';
+        document.getElementById('user-modal-vehicle-type').value = 'car';
+        document.getElementById('user-modal-vehicle-ev').checked = false;
+      }
+
+      toggleUserModalRoleFields();
+      document.getElementById('user-modal').classList.remove('hidden');
+    }
+
+    function toggleUserModalRoleFields() {
+      const role = document.getElementById('user-modal-role').value;
+      const label = document.getElementById('user-modal-id-label');
+      if (role === 'student') {
+        label.textContent = "Student ID Card Number";
+        document.getElementById('user-modal-studentid').placeholder = "CS-2024-8976";
+      } else {
+        label.textContent = "Faculty / Operations ID Number";
+        document.getElementById('user-modal-studentid').placeholder = "EE-FAC-4421";
+      }
+    }
+
+    function closeUserModal() {
+      document.getElementById('user-modal').classList.add('hidden');
+    }
+
+    // Add / Edit Form submission
+    async function handleUserSubmit(e) {
+      e.preventDefault();
+      
+      const id = document.getElementById('user-modal-id').value;
+      const name = document.getElementById('user-modal-name').value;
+      const email = document.getElementById('user-modal-email').value;
+      const role = document.getElementById('user-modal-role').value;
+      const department = document.getElementById('user-modal-department').value;
+      const studentId = document.getElementById('user-modal-studentid').value;
+      const password = document.getElementById('user-modal-password').value;
+
+      const plate = document.getElementById('user-modal-vehicle-plate').value.trim();
+      const model = document.getElementById('user-modal-vehicle-model').value.trim();
+      const type = document.getElementById('user-modal-vehicle-type').value;
+      const isEv = document.getElementById('user-modal-vehicle-ev').checked;
+
+      const payload = {
+        name,
+        email,
+        role,
+        department,
+        studentId,
+        vehicle: plate ? { plate, model, type, isEv } : { plate: "N/A", model: "N/A", type: "car", isEv: false }
+      };
+
+      if (password) {
+        payload.password = password;
+      }
+
+      try {
+        const url = id ? `/api/admin/users/${id}` : '/api/admin/users';
+        const method = id ? 'PUT' : 'POST';
+
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          showToast(id ? `User details updated successfully!` : `New campus user registered successfully!`);
+          closeUserModal();
+          await loadUsers();
+          await loadAnalytics();
+        } else {
+          const err = await res.json();
+          alert("Operational Error: " + (err.error || "Save action failed"));
+        }
+
+      } catch (err) {
+        console.error(err);
+        alert("Fatal: Server communication failed.");
+      }
+    }
+
+    // Delete User record
+    async function deleteUser(id, encodedName) {
+      const name = decodeURIComponent(encodedName);
+      if (confirm(`ADMIN SAFETY WARNING:\nAre you sure you want to permanently delete user "${name}"?\nThis deletes their profile and releases any active slot allocations.`)) {
+        try {
+          const res = await fetch(`/api/admin/users/${id}`, { method: 'DELETE' });
+          if (res.ok) {
+            showToast(`User "${name}" has been removed from campus system.`);
+            await loadUsers();
+            await loadAnalytics();
+          } else {
+            const err = await res.json();
+            alert("Error: " + (err.error || "Delete command rejected."));
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Server offline or permission error.");
+        }
+      }
+    }
+
+    // Slot Override Grid Integration
+    async function loadSlots(isSilent = false) {
+      try {
+        const res = await fetch('/api/slots');
+        if (!res.ok) return;
+        allSlots = await res.json();
+        renderAdminSlotsGrid(currentAdminZone);
+        
+        // Refresh manual panel if a slot is selected
+        if (selectedSlotOverride) {
+          const updatedSlot = allSlots.find(s => s.id === selectedSlotOverride.id);
+          if (updatedSlot) {
+            selectedSlotOverride = updatedSlot;
+            bindSlotOverrideForm(updatedSlot);
+          }
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function switchAdminZone(zone) {
+      currentAdminZone = zone;
+      
+      const btnA = document.getElementById('btn-zone-a');
+      const btnB = document.getElementById('btn-zone-b');
+
+      if (zone === 'A') {
+        btnA.className = "px-md py-sm border-b-2 border-secondary text-secondary font-bold text-label-md";
+        btnB.className = "px-md py-sm text-on-surface-variant font-medium text-label-md";
+      } else {
+        btnB.className = "px-md py-sm border-b-2 border-secondary text-secondary font-bold text-label-md";
+        btnA.className = "px-md py-sm text-on-surface-variant font-medium text-label-md";
+      }
+
+      renderAdminSlotsGrid(zone);
+    }
+
+    function renderAdminSlotsGrid(zone) {
+      const grid = document.getElementById('admin-slots-grid');
+      grid.innerHTML = '';
+
+      const filteredSlots = allSlots.filter(s => s.id.startsWith(zone));
+
+      filteredSlots.forEach(slot => {
+        // Find occupancy colors
+        let bgStyle = 'bg-secondary text-on-secondary hover:bg-secondary-fixed/90'; // Available
+        let icon = 'check_circle';
+        
+        if (slot.status === 'Reserved') {
+          bgStyle = 'bg-yellow-500 text-white hover:bg-yellow-400';
+          icon = 'lock';
+        } else if (slot.status === 'Occupied') {
+          bgStyle = 'bg-error text-on-error hover:bg-red-500';
+          icon = slot.type === 'bike' ? 'motorcycle' : 'directions_car';
+        }
+
+        const isEv = slot.type === 'ev';
+        const evBadge = isEv ? `<span class="absolute top-1 right-1 text-[10px] font-bold text-white flex items-center"><span class="material-symbols-outlined text-[10px] font-bold">bolt</span>EV</span>` : '';
+
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        slotBtn.className = `relative flex flex-col items-center justify-center p-md rounded-lg shadow-sm border border-outline-variant/30 h-24 ${bgStyle} transition-all duration-200 hover:scale-[1.05]`;
+        slotBtn.onclick = () => selectSlotForOverride(slot);
+        
+        slotBtn.innerHTML = `
+          ${evBadge}
+          <span class="material-symbols-outlined text-[24px] mb-xs">${icon}</span>
+          <span class="font-mono font-bold text-md tracking-wider">${slot.id}</span>
+          <span class="text-[9px] font-semibold opacity-85 uppercase tracking-wide">${slot.status}</span>
+        `;
+
+        grid.appendChild(slotBtn);
+      });
+    }
+
+    function selectSlotForOverride(slot) {
+      selectedSlotOverride = slot;
+      
+      document.getElementById('slot-override-placeholder').classList.add('hidden');
+      const form = document.getElementById('slot-override-form');
+      form.classList.remove('hidden');
+
+      bindSlotOverrideForm(slot);
+    }
+
+    function bindSlotOverrideForm(slot) {
+      document.getElementById('override-slot-name').textContent = slot.id;
+      document.getElementById('override-slot-zone').value = slot.id.startsWith('A') ? 'Sector A (Cars)' : 'Sector B (Hybrid)';
+      document.getElementById('override-slot-type').value = slot.type;
+      document.getElementById('override-slot-status').value = slot.status;
+      
+      document.getElementById('override-slot-reserved-by').value = slot.reservedBy || '';
+      document.getElementById('override-slot-occupied-by').value = slot.occupiedBy || '';
+
+      adjustOverrideFormFields();
+    }
+
+    function adjustOverrideFormFields() {
+      const status = document.getElementById('override-slot-status').value;
+      const reserverGroup = document.getElementById('override-reserver-group');
+      const occupantGroup = document.getElementById('override-occupant-group');
+
+      if (status === 'Available') {
+        reserverGroup.classList.add('hidden');
+        occupantGroup.classList.add('hidden');
+        document.getElementById('override-slot-reserved-by').value = '';
+        document.getElementById('override-slot-occupied-by').value = '';
+      } else if (status === 'Reserved') {
+        reserverGroup.classList.remove('hidden');
+        occupantGroup.classList.add('hidden');
+        document.getElementById('override-slot-occupied-by').value = '';
+      } else if (status === 'Occupied') {
+        reserverGroup.classList.add('hidden');
+        occupantGroup.classList.remove('hidden');
+        document.getElementById('override-slot-reserved-by').value = '';
+      }
+    }
+
+    function cancelOverrideSelection() {
+      selectedSlotOverride = null;
+      document.getElementById('slot-override-placeholder').classList.remove('hidden');
+      document.getElementById('slot-override-form').classList.add('hidden');
+    }
+
+    // Submit slot override details
+    document.getElementById('slot-override-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedSlotOverride) return;
+
+      const status = document.getElementById('override-slot-status').value;
+      const reservedBy = document.getElementById('override-slot-reserved-by').value.trim();
+      const occupiedBy = document.getElementById('override-slot-occupied-by').value.trim();
+
+      // Simple validation for overrides
+      if (status === 'Reserved' && !reservedBy) {
+        alert("Operation Error:\nPlease specify which User ID (e.g. U1) owns this slot reservation.");
+        return;
+      }
+      if (status === 'Occupied' && !occupiedBy) {
+        alert("Operation Error:\nPlease specify the license plate of the parked vehicle.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/admin/slots/${selectedSlotOverride.id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            status,
+            reservedBy,
+            occupiedBy
+          })
+        });
+
+        if (res.ok) {
+          showToast(`Manual status override applied to Slot ${selectedSlotOverride.id}`);
+          cancelOverrideSelection();
+          await loadSlots();
+          await loadAnalytics();
+        } else {
+          const err = await res.json();
+          alert("Error: " + (err.error || "Override request rejected by server"));
+        }
+
+      } catch (err) {
+        console.error(err);
+        alert("Network Error occurred.");
+      }
+    });
+
+    // Mobile Hamburger Menu Toggles
+    const sidebar = document.getElementById('sidebar');
+    const hamburgerMenuBtn = document.getElementById('hamburger-menu-btn');
+    const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+    if (hamburgerMenuBtn && closeSidebarBtn) {
+      hamburgerMenuBtn.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        sidebar.classList.add('translate-x-0');
+      });
+
+      closeSidebarBtn.addEventListener('click', () => {
+        sidebar.classList.remove('translate-x-0');
+        sidebar.classList.add('-translate-x-full');
+      });
+    }
+
+    // Sign Out trigger
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      if (confirm("Are you sure you want to sign out of the Admin Console?")) {
+        try {
+          const res = await fetch('/api/auth/logout', { method: 'POST' });
+          if (res.ok) {
+            window.location.href = '/login';
+          }
+        } catch (err) {
+          alert("Sign out communication failed.");
+        }
+      }
+    });
+
+    // Run auth gate check on canvas load
+    window.addEventListener('DOMContentLoaded', checkAuth);
+  </script>
+</body>
+</html>

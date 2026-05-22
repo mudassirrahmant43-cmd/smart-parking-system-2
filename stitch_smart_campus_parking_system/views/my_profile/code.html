@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UniPark - Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "secondary": "#006c49",
+                      "surface": "#f8f9ff",
+                      "surface-container-low": "#eff4ff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-container": "#001e2f",
+                      "on-background": "#0b1c30",
+                      "background": "#f8f9ff",
+                      "secondary-fixed": "#6ffbbe",
+                      "surface-container-high": "#dce9ff",
+                      "surface-bright": "#f8f9ff",
+                      "outline-variant": "#c6c6cd",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#dae2fd",
+                      "primary-container": "#131b2e",
+                      "on-primary-container": "#7c839b",
+                      "on-tertiary-fixed": "#001e2f",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#00714d",
+                      "inverse-primary": "#bec6e0",
+                      "surface-dim": "#cbdbf5",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#000000",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-surface": "#0b1c30",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-tertiary-container": "#008cc7",
+                      "outline": "#76777d",
+                      "on-surface-variant": "#45464d",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed": "#c9e6ff",
+                      "inverse-surface": "#213145",
+                      "surface-container": "#e5eeff",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#565e74",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "primary": "#000000",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-secondary-fixed": "#002113",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#131b2e",
+                      "secondary-container": "#6cf8bb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "2xl": "48px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "xl": "32px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-ambient-soft {
+            box-shadow: 0 2px 8px rgba(11, 28, 48, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+  
+  <!-- SideNavBar -->
+  <nav id="sidebar" class="hidden md:flex flex-col h-screen py-lg px-md bg-on-background fixed left-0 top-0 h-full w-[280px] shadow-md z-30 transition-all duration-300">
+    <!-- Mobile close button -->
+    <div class="flex md:hidden justify-end mb-sm">
+      <button id="close-sidebar-btn" class="text-white hover:opacity-80">
+        <span class="material-symbols-outlined text-[24px]">close</span>
+      </button>
+    </div>
+    
+    <div class="flex items-center gap-sm mb-xl">
+      <img id="side-crest-logo" alt="University Logo" class="w-10 h-10 rounded-full" src="https://api.dicebear.com/7.x/identicon/svg?seed=University"/>
+      <div>
+        <h1 class="text-headline-md font-headline-md font-bold text-surface-bright">UniPark Smart</h1>
+        <p id="portal-role-label" class="text-label-sm font-label-sm text-surface-variant opacity-70">Campus Portal</p>
+      </div>
+    </div>
+    
+    <ul class="flex flex-col gap-sm flex-grow">
+      <li>
+        <a id="nav-dashboard-link" class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/dashboard">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-label-md font-label-md">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/book">
+          <span class="material-symbols-outlined">event_seat</span>
+          <span class="text-label-md font-label-md">Book a Slot</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/slots">
+          <span class="material-symbols-outlined">grid_on</span>
+          <span class="text-label-md font-label-md">Slot Availability</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/logs">
+          <span class="material-symbols-outlined">history</span>
+          <span class="text-label-md font-label-md">Parking Logs</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary-fixed-dim font-bold bg-on-primary-container/20 transition-colors" href="/profile">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+          <span class="text-label-md font-label-md">My Profile</span>
+        </a>
+      </li>
+      <li class="mt-lg pt-sm border-t border-outline-variant/20">
+        <a id="logout-link" class="flex items-center gap-md px-md py-sm rounded-lg text-error-container opacity-90 hover:opacity-100 hover:bg-error/10 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="text-label-md font-label-md">Sign Out</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="mt-auto pt-lg border-t border-outline/20">
+      <button onclick="alert('Campus Police & Operations Dispatch: +1 (555) 019-9911\nFor technical app assistance, call IT Helpdesk.')" class="w-full flex items-center justify-center gap-sm px-md py-sm bg-error-container text-on-error-container rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined">warning</span>
+        Emergency Support
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex-1 flex flex-col md:ml-[280px] w-full md:w-[calc(100%-280px)] min-h-screen">
+    <!-- TopNavBar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-between items-center w-full h-16 px-gutter z-10 sticky top-0 flex-shrink-0">
+      <div class="flex items-center gap-md">
+        <div class="md:hidden">
+          <button id="hamburger-menu-btn" class="text-on-surface p-sm">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+        <div class="hidden md:flex items-center relative">
+          <span class="material-symbols-outlined absolute left-sm text-on-surface-variant">search</span>
+          <input id="search-input" class="pl-[32px] pr-md py-sm bg-surface rounded-full border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary text-label-sm font-label-sm w-64 transition-all" placeholder="Search slots..." type="text"/>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-md">
+        <button onclick="window.location.href='/logs'" class="text-on-surface-variant hover:bg-surface-container-high transition-all p-sm rounded-full relative">
+          <span class="material-symbols-outlined">notifications</span>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+        </button>
+        <div class="flex items-center gap-sm cursor-pointer" onclick="window.location.href='/profile'">
+          <img id="top-avatar" alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer hover:scale-95 duration-150" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Alex"/>
+          <span id="top-user-name" class="hidden sm:inline font-label-sm text-label-sm text-on-surface font-semibold">Alex Mercer</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-surface">
+      <div class="max-w-5xl mx-auto space-y-lg pb-2xl">
+        <header class="mb-xl">
+          <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg font-bold text-on-surface">Account Settings</h2>
+          <p class="text-body-md font-body-md text-on-surface-variant mt-xs">Manage your personal information, vehicle details, and security preferences.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+          <!-- Left Column: Profile & Vehicle -->
+          <div class="lg:col-span-1 space-y-lg">
+            
+            <!-- Profile Card -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+              <div class="flex flex-col items-center text-center">
+                <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-surface-variant mb-md relative group">
+                  <img id="profile-avatar" alt="User Avatar Large" class="w-full h-full object-cover" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Alex"/>
+                </div>
+                
+                <h3 id="profile-name" class="text-headline-md font-headline-md font-bold text-on-surface mb-xs">Alex Chen</h3>
+                <p id="profile-role" class="text-label-md font-label-md text-secondary bg-surface-container-low px-sm py-xs rounded-sm mb-md border border-secondary/20 uppercase">Faculty Member</p>
+                
+                <div class="w-full space-y-sm text-left mt-md text-label-md font-label-md">
+                  <div class="flex justify-between items-center py-xs border-b border-outline-variant/50">
+                    <span class="text-label-sm font-label-sm text-on-surface-variant">ID Number</span>
+                    <span id="profile-id" class="text-on-surface font-semibold">FAC-2023-8941</span>
+                  </div>
+                  <div class="flex justify-between items-center py-xs border-b border-outline-variant/50">
+                    <span class="text-label-sm font-label-sm text-on-surface-variant">Department</span>
+                    <span id="profile-dept" class="text-on-surface">Computer Science</span>
+                  </div>
+                  <div class="flex justify-between items-center py-xs">
+                    <span class="text-label-sm font-label-sm text-on-surface-variant">Email</span>
+                    <span id="profile-email" class="text-on-surface select-all">a.chen@university.edu</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vehicle Info Card -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+              <div class="flex items-center justify-between mb-md">
+                <h3 class="text-body-lg font-body-lg font-bold text-on-surface flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-secondary">directions_car</span>
+                  Primary Vehicle
+                </h3>
+                <button id="open-edit-vehicle-btn" class="text-label-sm font-label-sm text-secondary hover:underline font-bold transition-all">Edit Details</button>
+              </div>
+              
+              <div class="bg-surface-container rounded-lg p-md border border-outline-variant/30 flex items-center gap-md">
+                <div class="bg-surface-bright p-sm rounded-lg border border-outline-variant flex flex-col items-center justify-center min-w-[85px] shadow-sm">
+                  <span class="text-[9px] text-on-surface-variant uppercase tracking-wider mb-xs font-semibold">Plate</span>
+                  <span id="vehicle-plate" class="text-body-md font-body-md font-bold text-on-surface tracking-widest">XYZ-9876</span>
+                </div>
+                <div>
+                  <p id="vehicle-name" class="text-label-md font-label-md text-on-surface font-bold">Tesla Model 3</p>
+                  <p id="vehicle-desc" class="text-label-sm font-label-sm text-on-surface-variant">Silver • EV Permit Active</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Settings & History -->
+          <div class="lg:col-span-2 space-y-lg">
+            
+            <!-- Security Section (Change Password) -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+              <h3 class="text-body-lg font-body-lg font-bold text-on-surface mb-xs flex items-center gap-sm">
+                <span class="material-symbols-outlined text-secondary">lock</span>
+                Security &amp; Authentication
+              </h3>
+              <p class="text-body-md font-body-md text-on-surface-variant mb-lg">Update your password and manage secure access to your UniPark account.</p>
+              
+              <form id="change-password-form" class="space-y-md max-w-md">
+                <div id="password-alert" class="hidden p-md rounded-lg text-label-sm"></div>
+                
+                <div>
+                  <label class="block text-label-sm font-label-sm text-on-surface mb-xs">New Password</label>
+                  <input id="new-password" required minlength="6" class="w-full px-sm py-sm bg-surface border border-outline-variant rounded-md text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Enter new password (min 6 chars)" type="password"/>
+                </div>
+                <div>
+                  <label class="block text-label-sm font-label-sm text-on-surface mb-xs">Confirm New Password</label>
+                  <input id="confirm-password" required minlength="6" class="w-full px-sm py-sm bg-surface border border-outline-variant rounded-md text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Re-type new password" type="password"/>
+                </div>
+                
+                <div class="pt-sm">
+                  <button id="update-password-btn" class="bg-secondary text-on-secondary px-lg py-sm rounded-lg text-label-md font-label-md hover:scale-[1.02] active:scale-95 transition-all shadow-sm font-semibold" type="submit">
+                    Update Password
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Parking History Summary -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-lg">
+              <div class="flex items-center justify-between mb-md">
+                <h3 class="text-body-lg font-body-lg font-bold text-on-surface flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-secondary">history</span>
+                  Recent Parking Activity
+                </h3>
+                <button onclick="window.location.href='/logs'" class="text-label-sm font-label-sm text-secondary hover:underline flex items-center font-bold">
+                  View All Logs <span class="material-symbols-outlined text-[16px] ml-xs">arrow_forward</span>
+                </button>
+              </div>
+              
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant/50">
+                      <th class="py-sm px-sm text-label-sm font-label-sm text-on-surface-variant font-semibold">Date</th>
+                      <th class="py-sm px-sm text-label-sm font-label-sm text-on-surface-variant font-semibold">Action</th>
+                      <th class="py-sm px-sm text-label-sm font-label-sm text-on-surface-variant font-semibold">Gate/Source</th>
+                      <th class="py-sm px-sm text-label-sm font-label-sm text-on-surface-variant font-semibold text-right">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activity-table-body" class="text-label-md font-label-md text-on-surface">
+                    <tr>
+                      <td colspan="4" class="p-md text-center text-label-sm text-outline">Loading parking logs...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- EDIT VEHICLE DETAILS DIALOG MODAL -->
+  <div id="edit-vehicle-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-on-background/50 backdrop-blur-sm hidden transition-opacity duration-300">
+    <div class="bg-surface-container-lowest border border-outline-variant w-full max-w-md rounded-xl shadow-xl overflow-hidden p-lg mx-margin-mobile">
+      <div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+        <h3 class="text-headline-md font-headline-md font-bold text-on-surface flex items-center gap-sm">
+          <span class="material-symbols-outlined text-secondary">directions_car</span>
+          Edit Vehicle Details
+        </h3>
+        <button id="close-vehicle-modal-btn" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </div>
+
+      <form id="edit-vehicle-form" class="space-y-md">
+        <div id="vehicle-form-alert" class="hidden p-md rounded-lg text-label-sm"></div>
+
+        <div>
+          <label class="block text-label-sm font-label-sm text-on-surface mb-xs">Vehicle Brand &amp; Model</label>
+          <input id="modal-vehicle-model" required class="w-full px-sm py-sm bg-surface border border-outline-variant rounded-md text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="e.g. Nissan Leaf" type="text"/>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-label-sm text-on-surface mb-xs">License Plate</label>
+          <input id="modal-vehicle-plate" required class="w-full px-sm py-sm bg-surface border border-outline-variant rounded-md text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="e.g. EV-7890" type="text"/>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-label-sm text-on-surface mb-xs">Vehicle Category</label>
+          <select id="modal-vehicle-type" required class="w-full px-sm py-sm bg-surface border border-outline-variant rounded-md text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all">
+            <option value="car">Car (Standard/EV)</option>
+            <option value="bike">Motorcycle/Bicycle</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-sm py-xs">
+          <input id="modal-vehicle-isev" class="h-4.5 w-4.5 rounded border-outline-variant text-secondary focus:ring-secondary focus:ring-1 transition-all" type="checkbox"/>
+          <label for="modal-vehicle-isev" class="text-label-md font-label-md text-on-surface select-none font-semibold">Active EV Charging Permit</label>
+        </div>
+
+        <div class="pt-sm border-t border-outline-variant/30 flex justify-end gap-sm mt-lg">
+          <button id="cancel-vehicle-modal-btn" type="button" class="px-md py-sm border border-outline-variant text-on-surface-variant hover:bg-surface-container rounded-lg text-label-md font-label-md transition-all font-semibold">Cancel</button>
+          <button type="submit" class="px-lg py-sm bg-secondary text-on-secondary hover:opacity-95 rounded-lg text-label-md font-label-md shadow-sm transition-all font-semibold">Save Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Sidebar Toggle logic
+      const menuBtn = document.getElementById('hamburger-menu-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      const sidebar = document.getElementById('sidebar');
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('flex', 'w-[280px]');
+        });
+      }
+
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', () => {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('flex');
+        });
+      }
+
+      // Close sidebar clicking outside on mobile
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 768 && sidebar && !sidebar.classList.contains('hidden') && !sidebar.contains(e.target) && e.target !== menuBtn) {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('flex');
+        }
+      });
+
+      // 2. Load User Profile Details
+      let currentUser = null;
+
+      async function initializeProfile() {
+        try {
+          const res = await fetch('/api/auth/me');
+          if (!res.ok) {
+            window.location.href = '/login';
+            return;
+          }
+
+          currentUser = await res.json();
+
+          // Dynamic Header Updates
+          document.getElementById('top-user-name').textContent = currentUser.name;
+          if (currentUser.avatar) {
+            document.getElementById('top-avatar').src = currentUser.avatar;
+            document.getElementById('profile-avatar').src = currentUser.avatar;
+          }
+
+          // Sidebar Label Adjust
+          const roleLabel = document.getElementById('portal-role-label');
+          if (roleLabel) {
+            roleLabel.textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1) + " Portal";
+          }
+
+          // Modify sidebar link target if role is admin or security to avoid broken layout
+          const navDashboardLink = document.getElementById('nav-dashboard-link');
+          if (navDashboardLink) {
+            if (currentUser.role === 'admin') {
+              navDashboardLink.href = '/admin';
+            } else if (currentUser.role === 'security') {
+              navDashboardLink.href = '/security';
+            }
+          }
+
+          // Profile Info Card Updates
+          document.getElementById('profile-name').textContent = currentUser.name;
+          
+          const roleBadge = document.getElementById('profile-role');
+          roleBadge.textContent = currentUser.role === 'student' ? 'Student Portal' : (currentUser.role === 'faculty' ? 'Faculty Member' : currentUser.role.toUpperCase());
+          if (currentUser.role === 'admin') {
+            roleBadge.className = "text-label-md font-label-md text-error bg-error-container/20 px-sm py-xs rounded-sm mb-md border border-error/20 uppercase";
+          } else if (currentUser.role === 'security') {
+            roleBadge.className = "text-label-md font-label-md text-tertiary-container bg-surface-container px-sm py-xs rounded-sm mb-md border border-tertiary/20 uppercase";
+          }
+
+          document.getElementById('profile-id').textContent = currentUser.studentId || "N/A";
+          document.getElementById('profile-dept').textContent = currentUser.department || "Operations";
+          document.getElementById('profile-email').textContent = currentUser.email;
+
+          // Vehicle Card Updates
+          const v = currentUser.vehicle || { plate: "N/A", model: "No Registered Vehicle", type: "car", isEv: false };
+          document.getElementById('vehicle-plate').textContent = v.plate;
+          document.getElementById('vehicle-name').textContent = v.model;
+          document.getElementById('vehicle-desc').textContent = `${v.type.toUpperCase()} • ${v.isEv ? 'EV Charger Permit Active' : 'Standard Permit Only'}`;
+
+          // Pre-populate Vehicle Modal Forms
+          document.getElementById('modal-vehicle-model').value = v.model !== "No Registered Vehicle" ? v.model : "";
+          document.getElementById('modal-vehicle-plate').value = v.plate !== "N/A" ? v.plate : "";
+          document.getElementById('modal-vehicle-type').value = v.type || "car";
+          document.getElementById('modal-vehicle-isev').checked = !!v.isEv;
+
+          // Search input Enter redirect
+          const searchInput = document.getElementById('search-input');
+          if (searchInput) {
+            searchInput.addEventListener('keypress', (e) => {
+              if (e.key === 'Enter') {
+                window.location.href = `/slots?search=${encodeURIComponent(searchInput.value)}`;
+              }
+            });
+          }
+
+          // Load activity logs
+          await loadActivityLogs();
+
+        } catch (err) {
+          console.error("Profile initialization error:", err);
+          window.location.href = '/login';
+        }
+      }
+
+      // 3. Load user specific activity logs
+      async function loadActivityLogs() {
+        try {
+          const res = await fetch('/api/logs/entry-exit');
+          if (!res.ok) return;
+
+          const logs = await res.json();
+          const tbody = document.getElementById('activity-table-body');
+          if (!tbody) return;
+
+          if (logs.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="p-md text-center text-label-sm text-outline">No recent parking activity logs.</td></tr>`;
+            return;
+          }
+
+          // Show only top 4 logs
+          tbody.innerHTML = logs.slice(0, 4).map(l => {
+            const date = new Date(l.timestamp).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+
+            const actionBadge = l.action === 'Entry' || l.action.includes('Created')
+              ? `<span class="inline-flex items-center px-sm py-xs rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container">ENTRY</span>`
+              : `<span class="inline-flex items-center px-sm py-xs rounded text-[10px] font-bold bg-error-container text-on-error-container">EXIT</span>`;
+
+            const gateName = l.gate || "Portal";
+            const details = l.slotId ? `Slot ${l.slotId}` : "N/A";
+
+            return `
+              <tr class="border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors">
+                <td class="py-sm px-sm text-label-sm font-label-sm text-on-surface-variant">${date}</td>
+                <td class="py-sm px-sm">${actionBadge}</td>
+                <td class="py-sm px-sm text-label-sm font-label-sm text-on-surface">${gateName}</td>
+                <td class="py-sm px-sm text-label-sm font-label-sm text-on-surface font-semibold text-right text-secondary">${details}</td>
+              </tr>
+            `;
+          }).join('');
+
+        } catch (e) {
+          console.error("Error loading logs:", e);
+        }
+      }
+
+      // 4. Modal Open/Close handlers
+      const editModal = document.getElementById('edit-vehicle-modal');
+      const openEditBtn = document.getElementById('open-edit-vehicle-btn');
+      const closeEditBtn = document.getElementById('close-vehicle-modal-btn');
+      const cancelEditBtn = document.getElementById('cancel-vehicle-modal-btn');
+
+      if (openEditBtn && editModal) {
+        openEditBtn.addEventListener('click', () => {
+          editModal.classList.remove('hidden');
+        });
+      }
+
+      const hideModal = () => {
+        if (editModal) {
+          editModal.classList.add('hidden');
+          const alertDiv = document.getElementById('vehicle-form-alert');
+          alertDiv.classList.add('hidden');
+        }
+      };
+
+      if (closeEditBtn) closeEditBtn.addEventListener('click', hideModal);
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', hideModal);
+
+      // Close modal if clicking overlay background
+      if (editModal) {
+        editModal.addEventListener('click', (e) => {
+          if (e.target === editModal) {
+            hideModal();
+          }
+        });
+      }
+
+      // 5. Submit Vehicle Details Form
+      const vehicleForm = document.getElementById('edit-vehicle-form');
+      if (vehicleForm) {
+        vehicleForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const alertDiv = document.getElementById('vehicle-form-alert');
+
+          const model = document.getElementById('modal-vehicle-model').value.trim();
+          const plate = document.getElementById('modal-vehicle-plate').value.trim().toUpperCase();
+          const type = document.getElementById('modal-vehicle-type').value;
+          const isEv = document.getElementById('modal-vehicle-isev').checked;
+
+          if (!model || !plate) {
+            alertDiv.className = "p-md rounded-lg text-label-sm bg-error-container text-on-error-container block mb-md";
+            alertDiv.textContent = "Vehicle model and license plate are required.";
+            return;
+          }
+
+          try {
+            const res = await fetch('/api/profile', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                vehicle: { model, plate, type, isEv }
+              })
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+              alertDiv.className = "p-md rounded-lg text-label-sm bg-secondary-container text-on-secondary-container block mb-md";
+              alertDiv.textContent = "Vehicle details updated successfully!";
+              
+              // Refresh details
+              setTimeout(() => {
+                hideModal();
+                initializeProfile();
+              }, 1000);
+            } else {
+              alertDiv.className = "p-md rounded-lg text-label-sm bg-error-container text-on-error-container block mb-md";
+              alertDiv.textContent = data.error || "Failed to update vehicle details.";
+            }
+          } catch (err) {
+            console.error(err);
+            alertDiv.className = "p-md rounded-lg text-label-sm bg-error-container text-on-error-container block mb-md";
+            alertDiv.textContent = "Network error. Please try again.";
+          }
+        });
+      }
+
+      // 6. Submit Change Password Form
+      const changePasswordForm = document.getElementById('change-password-form');
+      if (changePasswordForm) {
+        changePasswordForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const alertDiv = document.getElementById('password-alert');
+          alertDiv.classList.add('hidden');
+
+          const password = document.getElementById('new-password').value;
+          const confirmPassword = document.getElementById('confirm-password').value;
+
+          if (password !== confirmPassword) {
+            alertDiv.className = "p-md rounded-lg text-label-sm bg-error-container text-on-error-container block mb-md";
+            alertDiv.textContent = "Passwords do not match. Please verify new passwords.";
+            return;
+          }
+
+          if (password.length < 6) {
+            alertDiv.className = "p-md rounded-lg text-label-sm bg-error-container text-on-error-container block mb-md";
+            alertDiv.textContent = "Password must be at least 6 characters long.";
+            return;
+          }
+
+          try {
+            const res = await fetch('/api/profile', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ password })
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+              alertDiv.className = "p-md rounded-lg text-label-sm bg-secondary-container text-on-secondary-container block mb-md";
+              alertDiv.textContent = "Password updated successfully!";
+              changePasswordForm.reset();
+            } else {
+              alertDiv.className = "p-md rounded-lg text-label-sm bg-error-container text-on-error-container block mb-md";
+              alertDiv.textContent = data.error || "Could not update password.";
+            }
+          } catch (err) {
+            console.error(err);
+            alertDiv.className = "p-md rounded-lg text-label-sm bg-error-container text-on-error-container block mb-md";
+            alertDiv.textContent = "Network error. Please try again.";
+          }
+        });
+      }
+
+      // 7. Logout Sign Out Link Click Handler
+      const logoutBtn = document.getElementById('logout-link');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          if (!confirm("Are you sure you want to sign out?")) return;
+          try {
+            const res = await fetch('/api/auth/logout', { method: 'POST' });
+            if (res.ok) {
+              window.location.href = '/login';
+            } else {
+              alert("Error signing out.");
+            }
+          } catch (e) {
+            console.error("Logout error:", e);
+          }
+        });
+      }
+
+      // Initialize Profile Data
+      initializeProfile();
+    });
+  </script>
+</body></html>

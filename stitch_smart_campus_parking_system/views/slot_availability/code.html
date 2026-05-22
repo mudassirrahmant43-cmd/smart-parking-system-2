@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>UniPark Smart - Slot Availability</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#004c6e",
+            "secondary": "#006c49",
+            "surface": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#001e2f",
+            "on-background": "#0b1c30",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "outline-variant": "#c6c6cd",
+            "secondary-fixed-dim": "#4edea3",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "primary-container": "#131b2e",
+            "on-primary-container": "#7c839b",
+            "on-tertiary-fixed": "#001e2f",
+            "tertiary-fixed-dim": "#89ceff",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#00714d",
+            "inverse-primary": "#bec6e0",
+            "surface-dim": "#cbdbf5",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#bec6e0",
+            "on-surface": "#0b1c30",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary-container": "#008cc7",
+            "outline": "#76777d",
+            "on-surface-variant": "#45464d",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#c9e6ff",
+            "inverse-surface": "#213145",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "surface-tint": "#565e74",
+            "on-primary-fixed-variant": "#3f465c",
+            "primary": "#000000",
+            "surface-container-highest": "#d3e4fe",
+            "on-secondary-fixed": "#002113",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "secondary-container": "#6cf8bb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "md": "16px",
+            "2xl": "48px",
+            "base": "4px",
+            "sm": "8px",
+            "xs": "4px",
+            "lg": "24px",
+            "gutter": "24px",
+            "xl": "32px",
+            "margin-mobile": "16px",
+            "margin-desktop": "32px"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .soft-ambient-shadow {
+      box-shadow: 0 2px 8px rgba(11, 28, 48, 0.05);
+    }
+    .pattern-diagonal-lines {
+      background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(118, 119, 125, 0.07) 10px, rgba(118, 119, 125, 0.07) 20px);
+    }
+    .pulse-dot {
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 108, 73, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 108, 73, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 108, 73, 0); }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+  
+  <!-- SideNavBar -->
+  <nav id="sidebar" class="hidden md:flex flex-col h-screen py-lg px-md bg-on-background fixed left-0 top-0 h-full w-[280px] shadow-md z-30 transition-all duration-300">
+    <!-- Mobile close button -->
+    <div class="flex md:hidden justify-end mb-sm">
+      <button id="close-sidebar-btn" class="text-white hover:opacity-80">
+        <span class="material-symbols-outlined text-[24px]">close</span>
+      </button>
+    </div>
+    
+    <div class="flex items-center gap-sm mb-xl">
+      <img alt="University Logo" class="w-10 h-10 rounded-full" src="https://api.dicebear.com/7.x/identicon/svg?seed=University"/>
+      <div>
+        <h1 class="text-headline-md font-headline-md font-bold text-surface-bright">UniPark Smart</h1>
+        <p id="portal-role-label" class="text-label-sm font-label-sm text-surface-variant opacity-70">Campus Portal</p>
+      </div>
+    </div>
+    
+    <ul class="flex flex-col gap-sm flex-grow">
+      <li>
+        <a id="dashboard-link" class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/dashboard">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-label-md font-label-md">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/book">
+          <span class="material-symbols-outlined">event_seat</span>
+          <span class="text-label-md font-label-md">Book a Slot</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary-fixed-dim font-bold bg-on-primary-container/20 transition-colors" href="/slots">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_on</span>
+          <span class="text-label-md font-label-md">Slot Availability</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/logs">
+          <span class="material-symbols-outlined">history</span>
+          <span class="text-label-md font-label-md">Parking Logs</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/profile">
+          <span class="material-symbols-outlined">person</span>
+          <span class="text-label-md font-label-md">My Profile</span>
+        </a>
+      </li>
+      <li class="mt-lg pt-sm border-t border-outline-variant/20">
+        <a id="logout-link" class="flex items-center gap-md px-md py-sm rounded-lg text-error-container opacity-90 hover:opacity-100 hover:bg-error/10 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="text-label-md font-label-md">Sign Out</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="mt-auto pt-lg border-t border-outline/20">
+      <button onclick="alert('Campus Police & Operations Dispatch: +1 (555) 019-9911\nFor technical app assistance, call IT Helpdesk.')" class="w-full flex items-center justify-center gap-sm px-md py-sm bg-error-container text-on-error-container rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined">warning</span>
+        Emergency Support
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex-1 flex flex-col md:ml-[280px] w-full md:w-[calc(100%-280px)] min-h-screen">
+    <!-- TopNavBar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-between items-center w-full h-16 px-gutter z-10 sticky top-0">
+      <div class="flex items-center gap-md">
+        <div class="md:hidden">
+          <button id="hamburger-menu-btn" class="text-on-surface p-sm">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+        <div class="flex items-center relative">
+          <span class="material-symbols-outlined absolute left-sm text-on-surface-variant">search</span>
+          <input id="search-input" class="pl-[32px] pr-md py-sm bg-surface rounded-full border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary text-label-sm font-label-sm w-64 transition-all" placeholder="Search plates or slots..." type="text"/>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-md">
+        <button onclick="window.location.href='/logs'" class="text-on-surface-variant hover:bg-surface-container-high transition-all p-sm rounded-full relative">
+          <span class="material-symbols-outlined">notifications</span>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+        </button>
+        <div class="flex items-center gap-sm cursor-pointer" onclick="window.location.href='/profile'">
+          <img id="top-avatar" alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Alex"/>
+          <span id="top-user-name" class="hidden sm:inline font-label-sm text-label-sm text-on-surface font-semibold">Alex Mercer</span>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Slot Layout Canvas -->
+    <main class="flex-grow flex flex-col xl:flex-row relative">
+      <!-- Left Area: Live Grid and Stats -->
+      <section class="flex-1 p-margin-mobile md:p-margin-desktop overflow-y-auto bg-surface">
+        
+        <!-- Header -->
+        <div class="mb-lg flex flex-col sm:flex-row justify-between items-start sm:items-end gap-md">
+          <div>
+            <div class="flex items-center gap-sm mb-xs">
+              <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg font-bold text-on-surface">Live Availability Board</h2>
+              <div class="flex items-center gap-xs px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full border border-secondary/20">
+                <div class="w-2 h-2 rounded-full bg-secondary pulse-dot"></div>
+                <span class="text-label-sm font-label-sm">Live System telemetry</span>
+              </div>
+            </div>
+            <p class="text-body-md font-body-md text-on-surface-variant">Real-time slot status, electric charging, and occupancy indicators.</p>
+          </div>
+          
+          <!-- Filters Row -->
+          <div class="flex flex-wrap items-center gap-sm w-full sm:w-auto">
+            <!-- Filter Vehicle Type -->
+            <div class="flex bg-surface border border-outline-variant rounded-lg p-[2px] shadow-sm bg-surface-container-lowest">
+              <button id="filter-type-all" class="px-md py-xs rounded-lg bg-on-background text-white text-label-sm font-label-sm shadow-sm transition-all" onclick="setVehicleTypeFilter('all')">All</button>
+              <button id="filter-type-car" class="px-md py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low text-label-sm font-label-sm transition-all" onclick="setVehicleTypeFilter('car')">Cars</button>
+              <button id="filter-type-bike" class="px-md py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low text-label-sm font-label-sm transition-all" onclick="setVehicleTypeFilter('bike')">Bikes</button>
+              <button id="filter-type-ev" class="px-md py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low text-label-sm font-label-sm transition-all" onclick="setVehicleTypeFilter('ev')">EVs</button>
+            </div>
+            
+            <!-- Filter Sector -->
+            <div class="relative">
+              <select id="filter-sector" class="appearance-none bg-surface border border-outline-variant rounded-lg pl-md pr-xl py-sm text-label-sm font-label-sm text-on-surface focus:outline-none focus:border-secondary h-10 w-40 bg-surface-container-lowest shadow-sm" onchange="applyFilters()">
+                <option value="all">All Sectors</option>
+                <option value="A">Sector A (Cars)</option>
+                <option value="B">Sector B (Eco Wing)</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none" style="font-size: 16px;">expand_more</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Bento Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-md mb-lg">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between min-h-[100px]">
+            <span class="text-label-sm font-label-sm text-on-surface-variant uppercase font-bold">Total Spots</span>
+            <div class="flex justify-between items-baseline mt-sm">
+              <span id="stat-total" class="text-headline-lg font-headline-lg font-bold text-on-surface">--</span>
+              <span class="material-symbols-outlined text-outline">dns</span>
+            </div>
+          </div>
+          
+          <div class="bg-surface-container-lowest border border-secondary/30 rounded-xl p-md shadow-sm flex flex-col justify-between min-h-[100px]">
+            <span class="text-label-sm font-label-sm text-secondary uppercase font-bold">Available</span>
+            <div class="flex justify-between items-baseline mt-sm">
+              <span id="stat-available" class="text-headline-lg font-headline-lg font-bold text-secondary">--</span>
+              <span class="material-symbols-outlined text-secondary">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-error/30 rounded-xl p-md shadow-sm flex flex-col justify-between min-h-[100px]">
+            <span class="text-label-sm font-label-sm text-error uppercase font-bold">Occupied</span>
+            <div class="flex justify-between items-baseline mt-sm">
+              <span id="stat-occupied" class="text-headline-lg font-headline-lg font-bold text-error">--</span>
+              <span class="material-symbols-outlined text-error">directions_car</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between min-h-[100px]">
+            <span class="text-label-sm font-label-sm text-surface-tint uppercase font-bold">Reserved</span>
+            <div class="flex justify-between items-baseline mt-sm">
+              <span id="stat-reserved" class="text-headline-lg font-headline-lg font-bold text-surface-tint">--</span>
+              <span class="material-symbols-outlined text-surface-tint">lock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campus Layout Legend -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-lg shadow-sm">
+          <div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+            <h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-xs font-bold">
+              <span class="material-symbols-outlined text-secondary">grid_view</span>
+              Live Slot Grid
+            </h3>
+            <div class="flex gap-sm text-label-sm font-label-sm text-on-surface-variant font-medium">
+              <div class="flex items-center gap-xs"><span class="w-3 h-3 bg-secondary rounded"></span> Car Spot</div>
+              <div class="flex items-center gap-xs"><span class="w-3 h-3 bg-secondary-fixed rounded"></span> Bike Spot</div>
+              <div class="flex items-center gap-xs"><span class="w-3 h-3 bg-on-tertiary-container rounded"></span> EV Charge</div>
+            </div>
+          </div>
+          
+          <!-- Dynamic Grid Container -->
+          <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-sm">
+            <p class="col-span-full py-lg text-center text-label-sm text-outline animate-pulse">Gathering live vehicle and slot coordinates...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Area: Detailed Slot Info Panel -->
+      <aside class="w-full xl:w-[380px] bg-surface-container-lowest border-t xl:border-t-0 xl:border-l border-outline-variant flex flex-col shadow-[-4px_0_15px_rgba(0,0,0,0.02)] shrink-0 min-h-[300px] xl:h-auto overflow-y-auto">
+        <div class="p-lg border-b border-outline-variant bg-surface-container-low">
+          <h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-sm font-bold">
+            <span class="material-symbols-outlined text-secondary">analytics</span>
+            Slot Analytics
+          </h3>
+        </div>
+        
+        <!-- Empty Selection Details -->
+        <div class="flex-1 flex flex-col items-center justify-center p-xl text-center" id="empty-slot-details">
+          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-md">
+            <span class="material-symbols-outlined text-outline text-[32px]">info</span>
+          </div>
+          <p class="text-body-lg font-body-lg text-on-surface-variant font-medium">No Slot Selected</p>
+          <p class="text-label-md font-label-md text-outline mt-sm">Click on any parking slot coordinate on the left to see live driver, booking, and plate telemetry.</p>
+        </div>
+
+        <!-- Populated Slot Details -->
+        <div class="flex-1 flex flex-col p-lg hidden" id="slot-details-state">
+          <div class="bg-surface border border-outline-variant rounded-xl p-md mb-lg relative overflow-hidden">
+            <div id="details-badge" class="absolute top-4 right-4 px-sm py-xs rounded text-label-sm font-label-sm font-bold">Available</div>
+            <span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider block mb-xs">Parking Slot</span>
+            <h4 class="text-display-lg font-display-lg text-secondary mb-sm leading-none" id="details-slot-id">A1</h4>
+            
+            <div class="flex flex-col gap-sm mt-md pt-md border-t border-outline-variant/50 text-label-md font-label-md">
+              <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant">Zone Sector</span>
+                <span class="text-on-surface font-semibold" id="details-sector">Sector A</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant">Category type</span>
+                <span class="text-on-surface font-semibold uppercase" id="details-type">Car</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-on-surface-variant">Standard Rate</span>
+                <span class="text-on-surface font-semibold text-secondary" id="details-rate">$4.50/hr</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Occupancy telemetry -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-xl p-md flex-grow">
+            <h4 class="text-label-md font-label-md text-on-surface font-bold mb-md flex items-center gap-xs">
+              <span class="material-symbols-outlined text-outline">sensors</span>
+              Sensor Telemetry
+            </h4>
+
+            <div id="occupancy-info" class="flex flex-col gap-md text-label-md">
+              <!-- Rendered dynamically -->
+              <p class="text-outline">Loading sensor states...</p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="pt-lg border-t border-outline-variant bg-surface-container-lowest mt-lg">
+            <div id="details-action-box">
+              <button onclick="window.location.href='/book'" class="w-full h-12 bg-secondary text-white rounded-lg font-label-md text-label-md font-bold hover:scale-[1.02] transition-transform shadow-md flex items-center justify-center gap-sm">
+                Book This Spot Now
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Sidebar Toggle logic
+      const menuBtn = document.getElementById('hamburger-menu-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      const sidebar = document.getElementById('sidebar');
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('flex', 'w-[280px]');
+        });
+      }
+
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', () => {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('flex');
+        });
+      }
+
+      // Close sidebar clicking outside on mobile
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 768 && sidebar && !sidebar.classList.contains('hidden') && !sidebar.contains(e.target) && e.target !== menuBtn) {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('flex');
+        }
+      });
+
+      // 2. Telemetry and Filter State
+      let currentUser = null;
+      let slots = [];
+      let activeFilterType = 'all';
+      let selectedDetailsSlotId = null;
+
+      // URL parameters checking for search overrides
+      const urlParams = new URLSearchParams(window.location.search);
+      let querySearch = urlParams.get('search') || '';
+
+      async function initializePage() {
+        try {
+          const res = await fetch('/api/auth/me');
+          if (!res.ok) {
+            window.location.href = '/login';
+            return;
+          }
+
+          currentUser = await res.json();
+          
+          // Navbar User Info
+          document.getElementById('top-user-name').textContent = currentUser.name;
+          if (currentUser.avatar) {
+            document.getElementById('top-avatar').src = currentUser.avatar;
+          }
+          
+          // Role Side Bar Links Mapping
+          const roleLabel = document.getElementById('portal-role-label');
+          const dashLink = document.getElementById('dashboard-link');
+          roleLabel.textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1) + " Portal";
+          
+          if (currentUser.role === 'admin') {
+            dashLink.href = '/admin';
+            dashLink.querySelector('.text-label-md').textContent = 'Admin Panel';
+          } else if (currentUser.role === 'security') {
+            dashLink.href = '/security';
+            dashLink.querySelector('.text-label-md').textContent = 'Security Console';
+          } else {
+            dashLink.href = '/dashboard';
+            dashLink.querySelector('.text-label-md').textContent = 'Dashboard';
+          }
+
+          // Initial Load and poll telemetry data
+          await refreshTelemetry();
+
+          // Auto-select query slot if searched
+          if (querySearch) {
+            document.getElementById('search-input').value = querySearch;
+            applyFilters();
+          }
+
+          // Real-time search key listener
+          document.getElementById('search-input').addEventListener('input', applyFilters);
+
+        } catch (err) {
+          console.error("Initialization error:", err);
+          window.location.href = '/login';
+        }
+      }
+
+      // Refresh Data Telemetry
+      async function refreshTelemetry() {
+        try {
+          const res = await fetch('/api/slots');
+          if (!res.ok) return;
+
+          slots = await res.json();
+
+          // Update Bento Dashboard Stats
+          const total = slots.length;
+          const available = slots.filter(s => s.status === 'Available').length;
+          const occupied = slots.filter(s => s.status === 'Occupied').length;
+          const reserved = slots.filter(s => s.status === 'Reserved').length;
+
+          document.getElementById('stat-total').textContent = total;
+          document.getElementById('stat-available').textContent = available;
+          document.getElementById('stat-occupied').textContent = occupied;
+          document.getElementById('stat-reserved').textContent = reserved;
+
+          // Render Grid
+          applyFilters();
+
+          // Re-render selected details info panel if active
+          if (selectedDetailsSlotId) {
+            const freshSlot = slots.find(s => s.id === selectedDetailsSlotId);
+            if (freshSlot) {
+              renderSlotDetails(freshSlot);
+            }
+          }
+
+        } catch (e) {
+          console.error("Failed to load live telemetry:", e);
+        }
+      }
+
+      // Filter Handlers
+      window.setVehicleTypeFilter = function(type) {
+        activeFilterType = type;
+
+        // Visual button flip
+        const types = ['all', 'car', 'bike', 'ev'];
+        types.forEach(t => {
+          const btn = document.getElementById(`filter-type-${t}`);
+          if (t === type) {
+            btn.className = "px-md py-xs rounded-lg bg-on-background text-white text-label-sm font-label-sm shadow-sm transition-all";
+          } else {
+            btn.className = "px-md py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-low text-label-sm font-label-sm transition-all";
+          }
+        });
+
+        applyFilters();
+      };
+
+      // Filter and Search Logic
+      function applyFilters() {
+        const grid = document.getElementById('slots-grid');
+        const sectorVal = document.getElementById('filter-sector').value;
+        const searchVal = document.getElementById('search-input').value.trim().toLowerCase();
+
+        let filteredSlots = slots;
+
+        // Sector Filter
+        if (sectorVal !== 'all') {
+          filteredSlots = filteredSlots.filter(s => s.id.startsWith(sectorVal));
+        }
+
+        // Vehicle Type Filter
+        if (activeFilterType !== 'all') {
+          filteredSlots = filteredSlots.filter(s => s.type === activeFilterType);
+        }
+
+        // Search Input Filter (Slot ID or license plate or occupant)
+        if (searchVal) {
+          filteredSlots = filteredSlots.filter(s => 
+            s.id.toLowerCase().includes(searchVal) ||
+            (s.occupiedBy && s.occupiedBy.toLowerCase().includes(searchVal)) ||
+            (s.reservedBy && s.reservedBy.toLowerCase().includes(searchVal))
+          );
+        }
+
+        if (filteredSlots.length === 0) {
+          grid.innerHTML = `<p class="col-span-full py-lg text-center text-label-sm text-outline">No parking slot matches your filters.</p>`;
+          return;
+        }
+
+        // Map and render slot elements
+        grid.innerHTML = filteredSlots.map(slot => {
+          let statusColor = "border-secondary bg-secondary-container/20 hover:bg-secondary-container text-secondary";
+          let statusText = "Available";
+          
+          if (slot.status === 'Occupied') {
+            statusColor = "border-error/30 bg-error-container/10 text-error hover:bg-error-container/20";
+            statusText = "Occupied";
+          } else if (slot.status === 'Reserved') {
+            statusColor = "border-outline-variant bg-surface-container-high/40 text-surface-tint hover:bg-surface-container-high pattern-diagonal-lines";
+            statusText = "Reserved";
+          }
+
+          let icon = "directions_car";
+          if (slot.type === 'bike') icon = "motorcycle";
+          if (slot.type === 'ev') icon = "bolt";
+
+          const activeRing = selectedDetailsSlotId === slot.id ? 'ring-4 ring-secondary' : '';
+
+          return `
+            <button class="h-16 rounded-xl border ${statusColor} ${activeRing} flex flex-col items-center justify-center p-sm shadow-sm transition-all hover:scale-105" onclick="viewSlotDetails('${slot.id}')">
+              <span class="text-label-md font-label-md font-bold">${slot.id}</span>
+              <div class="flex items-center gap-[2px] mt-xs">
+                <span class="material-symbols-outlined text-[16px]">${icon}</span>
+                <span class="text-[10px] uppercase font-bold opacity-70">${statusText.substring(0,3)}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Slot Click Selector
+      window.viewSlotDetails = function(slotId) {
+        selectedDetailsSlotId = slotId;
+        applyFilters();
+
+        const slot = slots.find(s => s.id === slotId);
+        if (slot) {
+          renderSlotDetails(slot);
+        }
+      };
+
+      // Details Panel Rendering
+      function renderSlotDetails(slot) {
+        document.getElementById('empty-slot-details').classList.add('hidden');
+        document.getElementById('slot-details-state').classList.remove('hidden');
+
+        // Badge & Color Layout
+        const badge = document.getElementById('details-badge');
+        const labelId = document.getElementById('details-slot-id');
+        const labelSector = document.getElementById('details-sector');
+        const labelType = document.getElementById('details-type');
+        const labelRate = document.getElementById('details-rate');
+
+        labelId.textContent = slot.id;
+        labelSector.textContent = slot.id.startsWith('A') ? 'Sector A (Cars Zone)' : 'Sector B (East Wing)';
+        labelType.textContent = slot.type === 'ev' ? 'Electric Spot' : slot.type === 'bike' ? 'Bicycle/Bike' : 'Standard Car';
+        
+        let rateVal = 4.50;
+        if (slot.id.startsWith('B')) {
+          rateVal = slot.type === 'ev' ? 5.00 : 2.00;
+        }
+        labelRate.textContent = `$${rateVal.toFixed(2)}/hr`;
+
+        // Update badge classes
+        if (slot.status === 'Available') {
+          badge.textContent = "Available";
+          badge.className = "absolute top-4 right-4 px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm font-bold";
+          labelId.className = "text-display-lg font-display-lg text-secondary mb-sm leading-none font-bold";
+        } else if (slot.status === 'Occupied') {
+          badge.textContent = "Occupied";
+          badge.className = "absolute top-4 right-4 px-sm py-xs rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm font-bold";
+          labelId.className = "text-display-lg font-display-lg text-error mb-sm leading-none font-bold";
+        } else {
+          badge.textContent = "Reserved";
+          badge.className = "absolute top-4 right-4 px-sm py-xs rounded-full bg-surface-variant text-on-surface-variant text-label-sm font-label-sm font-bold";
+          labelId.className = "text-display-lg font-display-lg text-surface-tint mb-sm leading-none font-bold";
+        }
+
+        // Sensor detail telemetry
+        const sensorBox = document.getElementById('occupancy-info');
+        const actionBox = document.getElementById('details-action-box');
+
+        if (slot.status === 'Available') {
+          sensorBox.innerHTML = `
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-secondary">check_circle</span>
+              <div>
+                <p class="font-bold text-on-surface">Floor Grid Loop Status</p>
+                <p class="text-label-sm text-on-surface-variant">Vacant. No metallic mass detected.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm mt-sm">
+              <span class="material-symbols-outlined text-outline">wifi</span>
+              <div>
+                <p class="font-bold text-on-surface">Signal Transceiver</p>
+                <p class="text-label-sm text-on-surface-variant">Active • 99.8% RSSI Signal Strength</p>
+              </div>
+            </div>
+          `;
+
+          // Book Button
+          actionBox.innerHTML = `
+            <button onclick="window.location.href='/book?slot=${slot.id}'" class="w-full h-12 bg-secondary text-white rounded-lg font-label-md text-label-md font-bold hover:scale-[1.02] transition-transform shadow-md flex items-center justify-center gap-sm">
+              Book This Spot Now
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          `;
+        } else if (slot.status === 'Occupied') {
+          sensorBox.innerHTML = `
+            <div class="flex items-center gap-sm text-error">
+              <span class="material-symbols-outlined">sensor_occupied</span>
+              <div>
+                <p class="font-bold text-on-surface">Inductive Loop sensor</p>
+                <p class="text-label-sm text-on-surface-variant">Occupied. High magnetic volume.</p>
+              </div>
+            </div>
+            <div class="mt-md p-sm bg-surface rounded-lg border border-outline-variant/60">
+              <span class="text-label-sm text-outline uppercase block mb-xs">Active License Plate</span>
+              <p class="text-headline-md font-headline-md font-bold text-on-surface tracking-wider">${slot.occupiedBy || 'REG-MOCK'}</p>
+            </div>
+          `;
+
+          // Occupied Action
+          actionBox.innerHTML = `
+            <div class="p-sm bg-error-container/10 border border-error/20 rounded-lg text-center text-label-sm text-error font-medium">
+              This slot is currently occupied by vehicle ${slot.occupiedBy || 'RFID plate'}.
+            </div>
+          `;
+        } else {
+          // Reserved
+          sensorBox.innerHTML = `
+            <div class="flex items-center gap-sm text-surface-tint">
+              <span class="material-symbols-outlined">lock</span>
+              <div>
+                <p class="font-bold text-on-surface">Booking Lock Status</p>
+                <p class="text-label-sm text-on-surface-variant">Reserved for ticket barcode.</p>
+              </div>
+            </div>
+            <div class="mt-md p-sm bg-surface rounded-lg border border-outline-variant/60">
+              <span class="text-label-sm text-outline uppercase block mb-xs">Pre-Booked By User</span>
+              <p class="text-body-md font-body-md text-on-surface font-semibold">User: ID #${slot.reservedBy || 'U1'}</p>
+            </div>
+          `;
+
+          // Reserved Action
+          actionBox.innerHTML = `
+            <div class="p-sm bg-surface-variant/40 border border-outline-variant rounded-lg text-center text-label-sm text-on-surface-variant font-medium">
+              This space has been reserved. Lock expires in 15 minutes.
+            </div>
+          `;
+        }
+      }
+
+      // Logout session trigger
+      const logoutBtn = document.getElementById('logout-link');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          if (!confirm("Are you sure you want to sign out?")) return;
+          try {
+            const res = await fetch('/api/auth/logout', { method: 'POST' });
+            if (res.ok) {
+              window.location.href = '/login';
+            } else {
+              alert("Error signing out.");
+            }
+          } catch (e) {
+            console.error("Logout error:", e);
+          }
+        });
+      }
+
+      // Auto Poller (Every 5 seconds updates status grid without screen reloading)
+      setInterval(refreshTelemetry, 5000);
+
+      // Start page
+      initializePage();
+    });
+  </script>
+</body>
+</html>

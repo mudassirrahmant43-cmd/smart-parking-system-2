@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>UniPark Smart - Parking Logs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#004c6e",
+            "secondary": "#006c49",
+            "surface": "#f8f9ff",
+            "surface-container-low": "#eff4ff",
+            "surface-variant": "#d3e4fe",
+            "tertiary-container": "#001e2f",
+            "on-background": "#0b1c30",
+            "background": "#f8f9ff",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-high": "#dce9ff",
+            "surface-bright": "#f8f9ff",
+            "outline-variant": "#c6c6cd",
+            "secondary-fixed-dim": "#4edea3",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "primary-container": "#131b2e",
+            "on-primary-container": "#7c839b",
+            "on-tertiary-fixed": "#001e2f",
+            "tertiary-fixed-dim": "#89ceff",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#00714d",
+            "inverse-primary": "#bec6e0",
+            "surface-dim": "#cbdbf5",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#bec6e0",
+            "on-surface": "#0b1c30",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary-container": "#008cc7",
+            "outline": "#76777d",
+            "on-surface-variant": "#45464d",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#c9e6ff",
+            "inverse-surface": "#213145",
+            "surface-container": "#e5eeff",
+            "error": "#ba1a1a",
+            "surface-tint": "#565e74",
+            "on-primary-fixed-variant": "#3f465c",
+            "primary": "#000000",
+            "surface-container-highest": "#d3e4fe",
+            "on-secondary-fixed": "#002113",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "secondary-container": "#6cf8bb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "md": "16px",
+            "2xl": "48px",
+            "base": "4px",
+            "sm": "8px",
+            "xs": "4px",
+            "lg": "24px",
+            "gutter": "24px",
+            "xl": "32px",
+            "margin-mobile": "16px",
+            "margin-desktop": "32px"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .soft-ambient-shadow {
+      box-shadow: 0 2px 8px rgba(11, 28, 48, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+  
+  <!-- SideNavBar -->
+  <nav id="sidebar" class="hidden md:flex flex-col h-screen py-lg px-md bg-on-background fixed left-0 top-0 h-full w-[280px] shadow-md z-30 transition-all duration-300">
+    <!-- Mobile close button -->
+    <div class="flex md:hidden justify-end mb-sm">
+      <button id="close-sidebar-btn" class="text-white hover:opacity-80">
+        <span class="material-symbols-outlined text-[24px]">close</span>
+      </button>
+    </div>
+    
+    <div class="flex items-center gap-sm mb-xl">
+      <img alt="University Logo" class="w-10 h-10 rounded-full" src="https://api.dicebear.com/7.x/identicon/svg?seed=University"/>
+      <div>
+        <h1 class="text-headline-md font-headline-md font-bold text-surface-bright">UniPark Smart</h1>
+        <p id="portal-role-label" class="text-label-sm font-label-sm text-surface-variant opacity-70">Campus Portal</p>
+      </div>
+    </div>
+    
+    <ul class="flex flex-col gap-sm flex-grow">
+      <li>
+        <a id="dashboard-link" class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/dashboard">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span class="text-label-md font-label-md">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/book">
+          <span class="material-symbols-outlined">event_seat</span>
+          <span class="text-label-md font-label-md">Book a Slot</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/slots">
+          <span class="material-symbols-outlined">grid_on</span>
+          <span class="text-label-md font-label-md">Slot Availability</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary-fixed-dim font-bold bg-on-primary-container/20 transition-colors" href="/logs">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+          <span class="text-label-md font-label-md">Parking Logs</span>
+        </a>
+      </li>
+      <li>
+        <a class="flex items-center gap-md px-md py-sm rounded-lg text-surface-variant opacity-70 hover:opacity-100 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors" href="/profile">
+          <span class="material-symbols-outlined">person</span>
+          <span class="text-label-md font-label-md">My Profile</span>
+        </a>
+      </li>
+      <li class="mt-lg pt-sm border-t border-outline-variant/20">
+        <a id="logout-link" class="flex items-center gap-md px-md py-sm rounded-lg text-error-container opacity-90 hover:opacity-100 hover:bg-error/10 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="text-label-md font-label-md">Sign Out</span>
+        </a>
+      </li>
+    </ul>
+    
+    <div class="mt-auto pt-lg border-t border-outline/20">
+      <button onclick="alert('Campus Police & Operations Dispatch: +1 (555) 019-9911\nFor technical app assistance, call IT Helpdesk.')" class="w-full flex items-center justify-center gap-sm px-md py-sm bg-error-container text-on-error-container rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined">warning</span>
+        Emergency Support
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex-1 flex flex-col md:ml-[280px] w-full md:w-[calc(100%-280px)] min-h-screen">
+    <!-- TopNavBar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-between items-center w-full h-16 px-gutter z-10 sticky top-0">
+      <div class="flex items-center gap-md">
+        <div class="md:hidden">
+          <button id="hamburger-menu-btn" class="text-on-surface p-sm">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+        <div class="flex items-center relative">
+          <span class="material-symbols-outlined absolute left-sm text-on-surface-variant">search</span>
+          <input id="top-search-input" class="pl-[32px] pr-md py-sm bg-surface rounded-full border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary text-label-sm font-label-sm w-64 transition-all" placeholder="Filter driver, plate..." type="text"/>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-md">
+        <button onclick="location.reload()" class="text-on-surface-variant hover:bg-surface-container-high transition-all p-sm rounded-full">
+          <span class="material-symbols-outlined">sync</span>
+        </button>
+        <div class="flex items-center gap-sm cursor-pointer" onclick="window.location.href='/profile'">
+          <img id="top-avatar" alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Alex"/>
+          <span id="top-user-name" class="hidden sm:inline font-label-sm text-label-sm text-on-surface font-semibold">Alex Mercer</span>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Main Logs Dashboard Area -->
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop bg-background overflow-y-auto">
+      <div class="max-w-7xl mx-auto space-y-md">
+        
+        <!-- Header & Filters Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md mb-md">
+          <div>
+            <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg font-bold text-on-surface">Campus Activity Logs</h2>
+            <p id="logs-subtitle-desc" class="text-body-md font-body-md text-on-surface-variant">Review entry, exit, and portal booking operations.</p>
+          </div>
+          
+          <!-- Filters Group -->
+          <div class="flex flex-wrap items-center gap-sm w-full md:w-auto">
+            <!-- Action dropdown -->
+            <div class="relative flex-1 md:flex-none">
+              <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-[18px]">directions_car</span>
+              <select id="filter-action" class="w-full md:w-40 pl-[32px] pr-8 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant text-label-sm font-label-sm focus:border-secondary focus:ring-0 appearance-none cursor-pointer shadow-sm">
+                <option value="All">All Actions</option>
+                <option value="Entry">Entries</option>
+                <option value="Exit">Exits</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+            </div>
+
+            <!-- TimeRange dropdown -->
+            <div class="relative flex-1 md:flex-none">
+              <span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-[18px]">calendar_today</span>
+              <select id="filter-timerange" class="w-full md:w-44 pl-[32px] pr-8 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant text-label-sm font-label-sm focus:border-secondary focus:ring-0 appearance-none cursor-pointer shadow-sm">
+                <option value="All">All Times</option>
+                <option value="Today">Today Only</option>
+                <option value="7days">Last 7 Days</option>
+                <option value="30days">Last 30 Days</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+            </div>
+            
+            <button onclick="triggerLogsFetch()" class="bg-secondary text-white px-md py-2 rounded-lg text-label-sm font-label-sm hover:opacity-90 transition-opacity shadow-sm flex items-center gap-xs font-semibold">
+              <span class="material-symbols-outlined text-[16px]">search</span>
+              Apply
+            </button>
+          </div>
+        </div>
+
+        <!-- Data Table Container -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-on-background text-surface-bright border-b border-outline-variant text-label-sm font-label-sm uppercase">
+                  <th class="p-md font-semibold">Timestamp</th>
+                  <th class="p-md font-semibold">Movement Action</th>
+                  <th class="p-md font-semibold">Driver / Registrant</th>
+                  <th class="p-md font-semibold">License Plate</th>
+                  <th class="p-md font-semibold">Target Slot</th>
+                  <th class="p-md font-semibold">Checkpoint / Gate</th>
+                </tr>
+              </thead>
+              <tbody id="logs-table-body" class="text-body-md font-body-md text-on-surface">
+                <tr>
+                  <td colspan="6" class="p-lg text-center text-outline animate-pulse">Loading transaction logs database...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Dynamic Stats Indicator footer -->
+          <div class="p-md bg-surface-container-low border-t border-outline-variant flex justify-between items-center text-label-sm font-label-sm text-on-surface-variant">
+            <span id="logs-count-summary">Showing -- log events</span>
+            <span class="text-secondary font-semibold flex items-center gap-xs">
+              <span class="w-2 h-2 rounded-full bg-secondary pulse-dot"></span>
+              Synchronized
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Sidebar Toggle logic
+      const menuBtn = document.getElementById('hamburger-menu-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      const sidebar = document.getElementById('sidebar');
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('flex', 'w-[280px]');
+        });
+      }
+
+      if (closeBtn && sidebar) {
+        closeBtn.addEventListener('click', () => {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('flex');
+        });
+      }
+
+      // Close sidebar clicking outside on mobile
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth < 768 && sidebar && !sidebar.classList.contains('hidden') && !sidebar.contains(e.target) && e.target !== menuBtn) {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('flex');
+        }
+      });
+
+      // 2. State & Initialization
+      let currentUser = null;
+
+      async function initializeLogsPage() {
+        try {
+          const res = await fetch('/api/auth/me');
+          if (!res.ok) {
+            window.location.href = '/login';
+            return;
+          }
+
+          currentUser = await res.json();
+          
+          // Populate Navbar Info
+          document.getElementById('top-user-name').textContent = currentUser.name;
+          if (currentUser.avatar) {
+            document.getElementById('top-avatar').src = currentUser.avatar;
+          }
+          
+          // Customize Sidebar / Branding based on role
+          const roleLabel = document.getElementById('portal-role-label');
+          const dashLink = document.getElementById('dashboard-link');
+          const descLabel = document.getElementById('logs-subtitle-desc');
+          
+          roleLabel.textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1) + " Portal";
+          
+          if (currentUser.role === 'admin') {
+            dashLink.href = '/admin';
+            dashLink.querySelector('.text-label-md').textContent = 'Admin Panel';
+            descLabel.textContent = "Review global campus security logs and parking movements database.";
+          } else if (currentUser.role === 'security') {
+            dashLink.href = '/security';
+            dashLink.querySelector('.text-label-md').textContent = 'Security Console';
+            descLabel.textContent = "Monitor real-time gate scanners, checkpoints, and RFID event streams.";
+          } else {
+            dashLink.href = '/dashboard';
+            dashLink.querySelector('.text-label-md').textContent = 'Dashboard';
+            descLabel.textContent = "Personal timeline logs tracking your primary registered vehicles.";
+          }
+
+          // Trigger fetch
+          await triggerLogsFetch();
+
+          // Input search listeners
+          document.getElementById('top-search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+              triggerLogsFetch();
+            }
+          });
+
+        } catch (err) {
+          console.error("Session error:", err);
+          window.location.href = '/login';
+        }
+      }
+
+      // 3. Fetch logs from API
+      window.triggerLogsFetch = async function() {
+        const tbody = document.getElementById('logs-table-body');
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-lg text-center text-label-sm text-outline">
+              <div class="flex items-center justify-center gap-sm">
+                <span class="animate-spin material-symbols-outlined">sync</span>
+                Filtering logs index...
+              </div>
+            </td>
+          </tr>
+        `;
+
+        try {
+          const action = document.getElementById('filter-action').value;
+          const timeRange = document.getElementById('filter-timerange').value;
+          const search = document.getElementById('top-search-input').value;
+
+          // Assemble query parameters
+          const params = new URLSearchParams();
+          if (action !== 'All') params.append('action', action);
+          if (timeRange !== 'All') params.append('timeRange', timeRange);
+          if (search) params.append('search', search);
+
+          const res = await fetch(`/api/logs/entry-exit?${params.toString()}`);
+          if (!res.ok) {
+            tbody.innerHTML = `<tr><td colspan="6" class="p-md text-center text-error">Failed to query logs backend index.</td></tr>`;
+            return;
+          }
+
+          const logs = await res.json();
+
+          // Update summary count
+          document.getElementById('logs-count-summary').textContent = `Showing ${logs.length} log ${logs.length === 1 ? 'event' : 'events'}`;
+
+          if (logs.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="p-lg text-center text-label-sm text-outline">No transactions fit your current search query parameters.</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = logs.map(log => {
+            const date = new Date(log.timestamp).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit'
+            });
+
+            // Action Badge styles
+            let badgeClass = "bg-secondary-container text-on-secondary-container border border-secondary/20";
+            let badgeIcon = "info";
+
+            if (log.action === 'Entry') {
+              badgeClass = "bg-secondary-container text-on-secondary-container border border-secondary/20";
+              badgeIcon = "login";
+            } else if (log.action === 'Exit') {
+              badgeClass = "bg-error-container text-on-error-container border border-error/20";
+              badgeIcon = "logout";
+            } else if (log.action.includes('Cancelled') || log.action.includes('Completed')) {
+              badgeClass = "bg-surface-container text-outline border border-outline-variant/50";
+              badgeIcon = "event_busy";
+            } else if (log.action.includes('Reservation')) {
+              badgeClass = "bg-primary-container text-on-primary-container border border-on-primary-container/20";
+              badgeIcon = "lock";
+            }
+
+            const driverName = log.userName || "Guest / Visitor";
+            const plate = log.vehiclePlate || "N/A";
+            const slot = log.slotId && log.slotId !== "N/A" ? `Slot ${log.slotId}` : "N/A";
+            const gate = log.gate || "Central Gate";
+
+            return `
+              <tr class="border-b border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-150">
+                <td class="p-md text-label-sm font-label-sm text-on-surface-variant font-medium">${date}</td>
+                <td class="p-md text-label-sm font-label-sm">
+                  <span class="inline-flex items-center gap-xs px-2 py-1 rounded-lg ${badgeClass}">
+                    <span class="material-symbols-outlined text-[16px]">${badgeIcon}</span>
+                    ${log.action}
+                  </span>
+                </td>
+                <td class="p-md text-on-surface font-semibold">${driverName}</td>
+                <td class="p-md font-label-md text-label-sm tracking-wider font-semibold text-on-surface-variant">${plate}</td>
+                <td class="p-md text-on-surface font-semibold text-secondary">${slot}</td>
+                <td class="p-md text-label-sm font-label-sm text-on-surface-variant font-medium">${gate}</td>
+              </tr>
+            `;
+          }).join('');
+
+        } catch (e) {
+          console.error("Failed to query log lists:", e);
+          tbody.innerHTML = `<tr><td colspan="6" class="p-md text-center text-error">Failed to query logs database.</td></tr>`;
+        }
+      }
+
+      // Logout handler
+      const logoutBtn = document.getElementById('logout-link');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          if (!confirm("Are you sure you want to sign out?")) return;
+          try {
+            const res = await fetch('/api/auth/logout', { method: 'POST' });
+            if (res.ok) {
+              window.location.href = '/login';
+            } else {
+              alert("Error signing out.");
+            }
+          } catch (e) {
+            console.error("Logout error:", e);
+          }
+        });
+      }
+
+      // Start Logs initialization
+      initializeLogsPage();
+    });
+  </script>
+</body>
+</html>

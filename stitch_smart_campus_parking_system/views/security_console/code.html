@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security Staff Dashboard - UniPark Smart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "secondary": "#006c49",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-container": "#001e2f",
+                        "on-background": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#c6c6cd",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "primary-container": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "on-tertiary-fixed": "#001e2f",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#00714d",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#cbdbf5",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-container": "#008cc7",
+                        "outline": "#76777d",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "inverse-surface": "#213145",
+                        "surface-container": "#e5eeff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary": "#000000",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-secondary-fixed": "#002113",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary-container": "#6cf8bb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-on-background shadow-md flex flex-col py-lg px-md z-20">
+<div class="mb-xl px-sm">
+<h1 class="text-headline-md font-headline-md font-bold text-surface-bright">UniPark Smart</h1>
+<p class="text-label-sm font-label-sm text-surface-variant opacity-70 mt-xs">Admin Console</p>
+</div>
+<nav class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-secondary-fixed-dim font-bold bg-on-primary-container/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-surface-variant opacity-70 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">event_seat</span>
+<span class="text-label-md font-label-md">Booking</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-surface-variant opacity-70 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">Logs</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-surface-variant opacity-70 hover:text-secondary-fixed hover:bg-on-primary-container/20 transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-sm bg-error text-on-error py-md rounded-lg font-label-md text-label-md hover:bg-on-error-container transition-colors">
+<span class="material-symbols-outlined">warning</span>
+                Emergency Support
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] w-[calc(100%-280px)] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full h-16 px-gutter bg-surface-container-lowest border-b border-outline-variant shadow-sm sticky top-0 z-10">
+<div class="flex items-center gap-md">
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface">UniPark</h2>
+</div>
+<div class="flex-1 max-w-md mx-xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container pl-xl pr-md py-sm rounded-lg border border-outline-variant focus:border-tertiary-container focus:outline-none text-label-md font-label-md" placeholder="Search vehicle ID, user..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all hover:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A small circular portrait of a professional individual serving as a user avatar. The image is brightly lit against a neutral modern background. The style is clean and corporate, fitting seamlessly into a high-end web dashboard. The color palette aligns with a modern light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGKD9VnXnRxUjr7sAxREFv7dSwuL-flOprZG5Qwl540K9RKLiNaDLYigIyZveytwT5DNTdM6y1UWaJNmf0WGkyjMgk7xFZLFj2QcCj_nQbjLaeFVhY_TyPaEx1yIEdjIEOSe-LdQR-Gx7gfrGIFEx5nRd7lBz5rezGWk2vdEZ8FuD_YvoqLXCt09O-AVWCh1QrQ8HXP-grHjttNo4rNnSuWDrZ_eTax62-z5ZSg8IcL8outp9R4Tuhq_6PwRA9Eo7GSqyPGELdTQ"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="flex-1 p-lg bg-surface">
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Live Monitoring</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-xs">Active entry and exit surveillance.</p>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low px-md py-sm rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">fiber_manual_record</span>
+<span class="text-label-md font-label-md text-on-surface">System Online</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-lg h-[calc(100vh-180px)]">
+<!-- Main Scan Area (Left/Center) -->
+<div class="col-span-8 flex flex-col gap-lg">
+<!-- RFID Scan Results Panel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg flex-1 relative overflow-hidden">
+<div class="flex justify-between items-center mb-md border-b border-outline-variant pb-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-tertiary-container">nfc</span>
+                                RFID Scan Results
+                            </h3>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-sm py-xs rounded text-label-sm font-label-sm animate-pulse">Scanning...</span>
+</div>
+<div class="flex gap-lg h-full pb-xl">
+<!-- Photo Placeholder -->
+<div class="w-1/3 bg-surface-container rounded-lg border border-outline-variant relative flex items-center justify-center overflow-hidden shadow-sm">
+<img alt="Vehicle Scan" class="absolute inset-0 w-full h-full object-cover opacity-80" data-alt="A security camera feed style image showing the front license plate of a modern sedan at a toll or gate. The image has a slightly grainy, high-contrast look typical of surveillance footage. An overlay suggests a scanning process. The colors are muted, fitting a dashboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwWPFQz35GhMI287P6PimMKa0110hgojUUGcye3AuDWvnR7Dw04Ezv6JtQWnfpOq9HSSqvEr3f53SBh2Afv4u_4LmUeyNu4o0Z7Skyus4wRy6X0ZJxNlf6l4uzwO-NgK8uTUvnPmYXxE3GmqFQ6fbh9c4YJJhd1G4tMRZtUzkAMl9jt-NDv-ii8uyqCyt7OChM-YvVceoVfzBPbuzIfpho88Dv43GhN7dXocKeYJ5eC69w9vj-6kXrsEfTEPMFaNFyHnp7eKqJRQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent flex flex-col justify-end p-md">
+<span class="text-label-sm font-label-sm text-surface-variant">Camera 02 - North Gate</span>
+<span class="text-label-md font-label-md font-bold text-on-primary">10:42:15 AM</span>
+</div>
+</div>
+<!-- Details -->
+<div class="w-2/3 flex flex-col gap-md">
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-xs">Vehicle ID / License Plate</p>
+<p class="text-headline-lg font-headline-lg font-bold text-on-surface">ABC-1234</p>
+</div>
+<div class="flex gap-md">
+<div class="flex-1 bg-surface-container-low p-md rounded-lg border border-outline-variant">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-xs">Registered User</p>
+<p class="text-body-lg font-body-lg text-on-surface">Dr. Sarah Jenkins</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-xs">Faculty - Science Dept.</p>
+</div>
+<div class="flex-1 bg-secondary-fixed-dim/20 p-md rounded-lg border border-secondary/30 flex flex-col justify-center items-center">
+<span class="material-symbols-outlined text-secondary text-[48px] mb-xs">check_circle</span>
+<p class="text-label-md font-label-md text-on-secondary-fixed-variant">Access Granted</p>
+</div>
+</div>
+<div class="mt-auto flex gap-sm">
+<button class="flex-1 bg-primary-container text-on-primary py-sm rounded-lg font-label-md text-label-md hover:bg-on-background transition-colors">Open Gate</button>
+<button class="flex-1 bg-surface-container border border-outline-variant text-on-surface py-sm rounded-lg font-label-md text-label-md hover:bg-surface-variant transition-colors">Hold Vehicle</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Vehicles Inside List -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant flex-1 flex flex-col">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-high rounded-t-xl">
+<h3 class="text-label-md font-label-md font-bold text-on-surface">Active Vehicles Inside</h3>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Capacity: 450 / 500</span>
+</div>
+<div class="overflow-y-auto p-0 flex-1 max-h-[300px]">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low sticky top-0">
+<tr>
+<th class="p-sm text-label-sm font-label-sm text-on-surface-variant border-b border-outline-variant">ID</th>
+<th class="p-sm text-label-sm font-label-sm text-on-surface-variant border-b border-outline-variant">Entry Time</th>
+<th class="p-sm text-label-sm font-label-sm text-on-surface-variant border-b border-outline-variant">Zone</th>
+<th class="p-sm text-label-sm font-label-sm text-on-surface-variant border-b border-outline-variant">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hover:bg-surface-container transition-colors border-b border-outline-variant/50">
+<td class="p-sm text-label-md font-label-md text-on-surface">XYZ-9876</td>
+<td class="p-sm text-body-md font-body-md text-on-surface-variant">08:15 AM</td>
+<td class="p-sm text-body-md font-body-md text-on-surface-variant">Staff Lot B</td>
+<td class="p-sm"><span class="bg-surface-container-highest text-on-surface-variant px-xs py-[2px] rounded text-label-sm font-label-sm">Parked</span></td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors border-b border-outline-variant/50 bg-surface-container-low/30">
+<td class="p-sm text-label-md font-label-md text-on-surface">LMN-4567</td>
+<td class="p-sm text-body-md font-body-md text-on-surface-variant">09:30 AM</td>
+<td class="p-sm text-body-md font-body-md text-on-surface-variant">Visitor Lot A</td>
+<td class="p-sm"><span class="bg-surface-container-highest text-on-surface-variant px-xs py-[2px] rounded text-label-sm font-label-sm">Parked</span></td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors border-b border-outline-variant/50">
+<td class="p-sm text-label-md font-label-md text-on-surface">DEF-1122</td>
+<td class="p-sm text-body-md font-body-md text-on-surface-variant">10:40 AM</td>
+<td class="p-sm text-body-md font-body-md text-on-surface-variant">Transit Zone</td>
+<td class="p-sm"><span class="bg-secondary-fixed text-on-secondary-fixed px-xs py-[2px] rounded text-label-sm font-label-sm">Moving</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Sidebar (Alerts/Notifications) -->
+<div class="col-span-4 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-md flex flex-col">
+<div class="flex justify-between items-center mb-md pb-sm border-b border-outline-variant">
+<h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-error">campaign</span>
+                            Security Alerts
+                        </h3>
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded-full text-label-sm font-label-sm font-bold">2 New</span>
+</div>
+<div class="flex flex-col gap-sm overflow-y-auto flex-1 pr-xs">
+<!-- Alert Item (High Priority) -->
+<div class="bg-error-container/30 border-l-4 border-error p-md rounded-r-lg shadow-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="text-label-sm font-label-sm text-error font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">gavel</span> Unauthorized Entry Attempt
+                                </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">2 mins ago</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface">Vehicle ID unknown at South Gate. Gate secured.</p>
+<button class="mt-sm text-label-sm font-label-sm text-on-surface underline hover:text-primary transition-colors">Review Footage</button>
+</div>
+<!-- Alert Item (Medium) -->
+<div class="bg-surface-container-low border-l-4 border-tertiary-container p-md rounded-r-lg shadow-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="text-label-sm font-label-sm text-on-tertiary-container font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">speed</span> Overstay Warning
+                                </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">15 mins ago</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface">Vehicle PQR-8899 exceeded 2hr visitor limit in Lot A.</p>
+</div>
+<!-- Alert Item (Info) -->
+<div class="bg-surface-container border-l-4 border-outline p-md rounded-r-lg shadow-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="text-label-sm font-label-sm text-on-surface-variant font-bold flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">info</span> Maintenance
+                                </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">1 hr ago</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface">East gate sensor recalibration complete.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
